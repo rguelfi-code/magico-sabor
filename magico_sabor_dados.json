@@ -1883,24 +1883,6 @@
       "dataAtualizacao": "2026-04-27"
     },
     {
-      "id": 1775415001277,
-      "nome": "Waffle 600 g VEG",
-      "categoria": "bolo",
-      "medida": "peso",
-      "peso": 600,
-      "pesoUn": "g",
-      "qtd": null,
-      "qtdUn": "un",
-      "tempo": "",
-      "desc": "",
-      "sg": true,
-      "sl": true,
-      "veg": true,
-      "sd": false,
-      "dataCadastro": "2026-04-05",
-      "dataAtualizacao": "2026-04-27"
-    },
-    {
       "id": 1795962489816,
       "nome": "Waffle - massa",
       "categoria": "cookie",
@@ -1918,6 +1900,24 @@
       "estoque": 0,
       "estoqueMin": 0,
       "dataCadastro": "2026-11-29"
+    },
+    {
+      "id": 1775415001277,
+      "nome": "Waffle 600 g VEG",
+      "categoria": "bolo",
+      "medida": "peso",
+      "peso": 600,
+      "pesoUn": "g",
+      "qtd": null,
+      "qtdUn": "un",
+      "tempo": "",
+      "desc": "",
+      "sg": true,
+      "sl": true,
+      "veg": true,
+      "sd": false,
+      "dataCadastro": "2026-04-05",
+      "dataAtualizacao": "2026-04-27"
     }
   ],
   "ingredientes": [
@@ -21145,11 +21145,11 @@
       "prodId": "1795962489816",
       "nome": "Waffle - massa",
       "preco": 65,
-      "precoSugerido": 65.73,
-      "custoUnit": 39.439166666666665,
-      "custoTotal": 39.439166666666665,
-      "lucro": 25.560833333333335,
-      "margem": "39.3",
+      "precoSugerido": 63.68,
+      "custoUnit": 38.20808333333333,
+      "custoTotal": 38.20808333333333,
+      "lucro": 26.791916666666673,
+      "margem": "41.2",
       "rendimento": 1,
       "rendimentoUn": "porções",
       "qtdEmbalada": 1,
@@ -21201,12 +21201,14 @@
         {
           "id": 1795962922200,
           "ingId": 1775519603215,
-          "qtd": 7
+          "qtd": 6.131,
+          "qtdEmb": 1
         },
         {
           "id": 1795962947543,
           "ingId": 1775510049898,
-          "qtd": 1
+          "qtd": 1,
+          "qtdEmb": 1
         }
       ]
     }
