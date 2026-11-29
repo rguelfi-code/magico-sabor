@@ -1899,6 +1899,25 @@
       "sd": false,
       "dataCadastro": "2026-04-05",
       "dataAtualizacao": "2026-04-27"
+    },
+    {
+      "id": 1795962489816,
+      "nome": "Waffle - massa",
+      "categoria": "cookie",
+      "medida": "peso",
+      "peso": 500,
+      "pesoUn": "g",
+      "qtd": null,
+      "qtdUn": "un",
+      "tempo": "",
+      "desc": "",
+      "sg": true,
+      "sl": true,
+      "veg": false,
+      "sd": false,
+      "estoque": 0,
+      "estoqueMin": 0,
+      "dataCadastro": "2026-11-29"
     }
   ],
   "ingredientes": [
@@ -21119,6 +21138,75 @@
           "ingId": 1775519737966,
           "qtd": 1,
           "qtdEmb": 1
+        }
+      ]
+    },
+    {
+      "prodId": "1795962489816",
+      "nome": "Waffle - massa",
+      "preco": 65,
+      "precoSugerido": 65.73,
+      "custoUnit": 39.439166666666665,
+      "custoTotal": 39.439166666666665,
+      "lucro": 25.560833333333335,
+      "margem": "39.3",
+      "rendimento": 1,
+      "rendimentoUn": "porções",
+      "qtdEmbalada": 1,
+      "excecao": false,
+      "ingsPrec": [
+        {
+          "id": 1795962528831,
+          "ingId": 1775418700307,
+          "qtd": 0.09
+        },
+        {
+          "id": 1795962559280,
+          "ingId": 1775425647375,
+          "qtd": 0.04
+        },
+        {
+          "id": 1795962591109,
+          "ingId": 1775422720619,
+          "qtd": 0.046
+        },
+        {
+          "id": 1795962622168,
+          "ingId": 1775425512902,
+          "qtd": 0.3
+        },
+        {
+          "id": 1795962667969,
+          "ingId": 1775425432436,
+          "qtd": 0.058
+        },
+        {
+          "id": 1795962750452,
+          "ingId": 1775417967866,
+          "qtd": 0.058
+        },
+        {
+          "id": 1795962775856,
+          "ingId": 1775425677495,
+          "qtd": 0.008
+        },
+        {
+          "id": 1795962796569,
+          "ingId": 1775422763534,
+          "qtd": 0.02
+        }
+      ],
+      "compsPrec": [],
+      "embsPrec": [
+        {
+          "id": 1795962922200,
+          "ingId": 1775519603215,
+          "qtd": 7
+        },
+        {
+          "id": 1795962947543,
+          "ingId": 1775510049898,
+          "qtd": 1
         }
       ]
     }
