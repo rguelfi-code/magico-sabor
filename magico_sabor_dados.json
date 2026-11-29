@@ -21144,12 +21144,12 @@
     {
       "prodId": "1795962489816",
       "nome": "Waffle - massa",
-      "preco": 65,
-      "precoSugerido": 63.68,
-      "custoUnit": 38.20808333333333,
-      "custoTotal": 38.20808333333333,
-      "lucro": 26.791916666666673,
-      "margem": "41.2",
+      "preco": 53,
+      "precoSugerido": 53.53,
+      "custoUnit": 32.11808333333333,
+      "custoTotal": 32.11808333333333,
+      "lucro": 20.88191666666667,
+      "margem": "39.4",
       "rendimento": 1,
       "rendimentoUn": "porções",
       "qtdEmbalada": 1,
@@ -21182,7 +21182,7 @@
         },
         {
           "id": 1795962750452,
-          "ingId": 1775417967866,
+          "ingId": 1775418230108,
           "qtd": 0.058
         },
         {
