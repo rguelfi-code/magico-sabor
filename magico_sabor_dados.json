@@ -17,7 +17,7 @@
       "sd": false,
       "dataCadastro": "2026-04-05",
       "dataAtualizacao": "2026-08-30",
-      "estoque": 1
+      "estoque": -34
     },
     {
       "id": 1775404145290,
@@ -15332,14 +15332,15 @@
       "itens": [
         {
           "nome": "Bolo caseiro de banana VEG",
-          "qtd": 36,
+          "qtd": 35,
           "preco": 30
         }
       ],
-      "subtotal": 1080,
-      "total": 1080,
-      "status": "aberto",
-      "dataRegistro": "2026-12-02"
+      "subtotal": 1050,
+      "total": 1050,
+      "status": "entregue",
+      "dataRegistro": "2026-12-02",
+      "entregue": false
     }
   ],
   "precificados": [
@@ -31428,6 +31429,30 @@
       "total": 103,
       "dataEmissao": "2026-12-02",
       "status": "emitida"
+    },
+    {
+      "id": 1796228344861,
+      "numero": "FAT-0305",
+      "encId": 1796228180014,
+      "clienteNome": "Monreale - D.C. Turismo Ltda.",
+      "clienteDoc": "01.204.495/0001-33",
+      "clienteTel": "",
+      "clienteEnd": "Av. Leonor Furlaneto Delgado, 3033",
+      "data": "2026-11-02",
+      "vencimento": "2026-11-02",
+      "pagamento": "pix",
+      "itens": [
+        {
+          "nome": "Bolo caseiro de banana VEG",
+          "qtd": 35,
+          "preco": 30
+        }
+      ],
+      "frete": 0,
+      "subtotal": 1050,
+      "total": 1050,
+      "dataEmissao": "2026-12-02",
+      "status": "emitida"
     }
   ],
   "_movEstoque": [
@@ -37613,6 +37638,15 @@
       "prodNome": "Bolo de chocolate - C/cob",
       "qtd": 1,
       "ref": "FAT-0304",
+      "clienteNome": "Monreale - D.C. Turismo Ltda."
+    },
+    {
+      "tipo": "saida",
+      "data": "2026-12-02",
+      "prodId": 1775404101559,
+      "prodNome": "Bolo caseiro de banana VEG",
+      "qtd": 35,
+      "ref": "FAT-0305",
       "clienteNome": "Monreale - D.C. Turismo Ltda."
     }
   ],
