@@ -31343,7 +31343,7 @@
       "total": 140,
       "dataEmissao": "2026-11-29",
       "status": "emitida",
-      "enviada": false
+      "enviada": true
     },
     {
       "id": 1796224871425,
