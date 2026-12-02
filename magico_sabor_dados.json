@@ -842,7 +842,7 @@
       "sd": false,
       "dataCadastro": "2026-04-04",
       "dataAtualizacao": "2026-04-27",
-      "estoque": -35
+      "estoque": -36
     },
     {
       "id": 1775337876560,
@@ -1551,7 +1551,7 @@
       "sd": false,
       "dataCadastro": "2026-04-05",
       "dataAtualizacao": "2026-04-27",
-      "estoque": -14
+      "estoque": -15
     },
     {
       "id": 1779109491117,
@@ -31344,6 +31344,35 @@
       "dataEmissao": "2026-11-29",
       "status": "emitida",
       "enviada": false
+    },
+    {
+      "id": 1796224871425,
+      "numero": "FAT-0303",
+      "encId": 1795802854912,
+      "clienteNome": "Palace Hotel",
+      "clienteDoc": "20.971.621/0003-91",
+      "clienteTel": "",
+      "clienteEnd": "Praça Dr. Pedro Sanches, SN",
+      "data": "2026-11-27",
+      "vencimento": "2026-11-27",
+      "pagamento": "pix",
+      "itens": [
+        {
+          "nome": "Bolo de laranja VEG",
+          "qtd": 1,
+          "preco": 45
+        },
+        {
+          "nome": "Pão de forma VEG",
+          "preco": 36,
+          "qtd": 1
+        }
+      ],
+      "frete": 0,
+      "subtotal": 81,
+      "total": 81,
+      "dataEmissao": "2026-12-02",
+      "status": "emitida"
     }
   ],
   "_movEstoque": [
@@ -37494,6 +37523,24 @@
       "ref": "Estorno FAT-0302",
       "obs": "Cancelamento de fatura",
       "clienteNome": "Monreale - D.C. Turismo Ltda."
+    },
+    {
+      "tipo": "saida",
+      "data": "2026-12-02",
+      "prodId": 1775337842248,
+      "prodNome": "Bolo de laranja VEG",
+      "qtd": 1,
+      "ref": "FAT-0303",
+      "clienteNome": "Palace Hotel"
+    },
+    {
+      "tipo": "saida",
+      "data": "2026-12-02",
+      "prodId": 1775412797431,
+      "prodNome": "Pão de forma VEG",
+      "qtd": 1,
+      "ref": "FAT-0303",
+      "clienteNome": "Palace Hotel"
     }
   ],
   "_exportSeq": 50,
