@@ -15245,7 +15245,7 @@
       "total": 408.4,
       "status": "entregue",
       "dataRegistro": "2026-11-27",
-      "entregue": false,
+      "entregue": true,
       "recebido": false,
       "dataRecebimento": null
     },
@@ -15349,7 +15349,9 @@
       "total": 140,
       "status": "entregue",
       "dataRegistro": "2026-11-29",
-      "entregue": false
+      "entregue": false,
+      "recebido": false,
+      "dataRecebimento": null
     }
   ],
   "precificados": [
@@ -31378,7 +31380,8 @@
       "subtotal": 140,
       "total": 140,
       "dataEmissao": "2026-11-29",
-      "status": "emitida"
+      "status": "emitida",
+      "enviada": false
     }
   ],
   "_movEstoque": [
