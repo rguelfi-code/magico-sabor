@@ -31475,7 +31475,8 @@
       "subtotal": 1033,
       "total": 1033,
       "dataEmissao": "2026-12-02",
-      "status": "emitida"
+      "status": "emitida",
+      "enviada": true
     }
   ],
   "_movEstoque": [
