@@ -30788,7 +30788,7 @@
       "total": 72,
       "dataEmissao": "2026-11-20",
       "status": "emitida",
-      "enviada": false
+      "enviada": true
     },
     {
       "id": 1795209609299,
@@ -30843,7 +30843,7 @@
       "total": 320,
       "dataEmissao": "2026-11-20",
       "status": "emitida",
-      "enviada": false
+      "enviada": true
     },
     {
       "id": 1795284295334,
