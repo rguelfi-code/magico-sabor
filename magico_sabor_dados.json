@@ -30893,7 +30893,7 @@
       "total": 406,
       "dataEmissao": "2026-11-21",
       "status": "emitida",
-      "enviada": false
+      "enviada": true
     },
     {
       "id": 1795284701918,
