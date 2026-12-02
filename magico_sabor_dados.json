@@ -15102,8 +15102,8 @@
       "status": "entregue",
       "dataRegistro": "2026-11-27",
       "entregue": true,
-      "recebido": false,
-      "dataRecebimento": null
+      "recebido": true,
+      "dataRecebimento": "2026-12-02"
     },
     {
       "id": 1795791663202,
