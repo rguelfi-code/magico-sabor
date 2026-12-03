@@ -15314,7 +15314,9 @@
       "total": 103,
       "status": "entregue",
       "dataRegistro": "2026-12-02",
-      "entregue": false
+      "entregue": false,
+      "recebido": false,
+      "dataRecebimento": null
     },
     {
       "id": 1796228180014,
@@ -15343,6 +15345,56 @@
       "entregue": true,
       "recebido": true,
       "dataRecebimento": "2026-12-02"
+    },
+    {
+      "id": 1796341664695,
+      "clienteId": 1775768243865,
+      "clienteNome": "Nacional Hotel",
+      "clienteTel": "(35) 99937 2003",
+      "clienteDoc": "",
+      "data": "2026-12-03",
+      "vencimento": "2026-12-03",
+      "tipo": "entrega",
+      "endereco": "",
+      "frete": 0,
+      "pagamento": "pix",
+      "obs": "",
+      "itens": [
+        {
+          "nome": "Bolo de fubá VEG",
+          "qtd": 2,
+          "preco": 45
+        },
+        {
+          "nome": "Bolo de banana VEG",
+          "qtd": 1,
+          "preco": 38
+        },
+        {
+          "nome": "Bolo de chocolate VEG - C/cob",
+          "qtd": 1,
+          "preco": 60
+        },
+        {
+          "nome": "Bolo de laranja VEG",
+          "qtd": 1,
+          "preco": 45
+        },
+        {
+          "nome": "Pão de forma VEG",
+          "qtd": 1,
+          "preco": 36
+        },
+        {
+          "nome": "Pão australiano VEG",
+          "qtd": 2,
+          "preco": 38
+        }
+      ],
+      "subtotal": 345,
+      "total": 345,
+      "status": "aberto",
+      "dataRegistro": "2026-12-03"
     }
   ],
   "precificados": [
@@ -31401,7 +31453,8 @@
       "subtotal": 81,
       "total": 81,
       "dataEmissao": "2026-12-02",
-      "status": "emitida"
+      "status": "emitida",
+      "enviada": false
     },
     {
       "id": 1796226577176,
@@ -31430,7 +31483,8 @@
       "subtotal": 103,
       "total": 103,
       "dataEmissao": "2026-12-02",
-      "status": "emitida"
+      "status": "emitida",
+      "enviada": false
     },
     {
       "id": 1796228344861,
