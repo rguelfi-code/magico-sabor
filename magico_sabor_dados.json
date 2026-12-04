@@ -476,7 +476,7 @@
       "sd": false,
       "dataCadastro": "2026-04-04",
       "dataAtualizacao": "2026-04-27",
-      "estoque": -24
+      "estoque": -25
     },
     {
       "id": 1775338584762,
@@ -513,7 +513,7 @@
       "sd": false,
       "dataCadastro": "2026-04-04",
       "dataAtualizacao": "2026-04-27",
-      "estoque": -4
+      "estoque": -5
     },
     {
       "id": 1775337315853,
@@ -787,7 +787,7 @@
       "sd": false,
       "dataCadastro": "2026-04-04",
       "dataAtualizacao": "2026-04-27",
-      "estoque": -23
+      "estoque": -25
     },
     {
       "id": 1777304262670,
@@ -842,7 +842,7 @@
       "sd": false,
       "dataCadastro": "2026-04-04",
       "dataAtualizacao": "2026-04-27",
-      "estoque": -37
+      "estoque": -38
     },
     {
       "id": 1775337876560,
@@ -1606,7 +1606,7 @@
       "veg": false,
       "sd": false,
       "dataCadastro": "2026-04-05",
-      "estoque": -6
+      "estoque": -7
     },
     {
       "id": 1775412736500,
@@ -15441,7 +15441,7 @@
       ],
       "subtotal": 215,
       "total": 215,
-      "status": "aberto",
+      "status": "entregue",
       "dataRegistro": "2026-12-03",
       "entregue": false,
       "recebido": false,
@@ -15474,7 +15474,7 @@
       ],
       "subtotal": 90,
       "total": 90,
-      "status": "aberto",
+      "status": "entregue",
       "dataRegistro": "2026-12-03",
       "entregue": false,
       "recebido": false,
@@ -31643,6 +31643,79 @@
       "total": 345,
       "dataEmissao": "2026-12-04",
       "status": "emitida"
+    },
+    {
+      "id": 1796391433475,
+      "numero": "FAT-0307",
+      "encId": 1796341860247,
+      "clienteNome": "Monreale - D.C. Turismo Ltda.",
+      "clienteDoc": "01.204.495/0001-33",
+      "clienteTel": "",
+      "clienteEnd": "Av. Leonor Furlaneto Delgado, 3033",
+      "data": "2026-12-03",
+      "vencimento": "2026-12-03",
+      "pagamento": "pix",
+      "itens": [
+        {
+          "nome": "Bolo de banana VEG",
+          "qtd": 1,
+          "preco": 38
+        },
+        {
+          "nome": "Bolo de fubá VEG",
+          "qtd": 1,
+          "preco": 45
+        },
+        {
+          "nome": "Pão fatiado milho",
+          "qtd": 1,
+          "preco": 36
+        },
+        {
+          "nome": "Pão fatiado abóbora",
+          "qtd": 1,
+          "preco": 36
+        },
+        {
+          "nome": "Bolo de cenoura C/cob",
+          "qtd": 1,
+          "preco": 60
+        }
+      ],
+      "frete": 0,
+      "subtotal": 215,
+      "total": 215,
+      "dataEmissao": "2026-12-04",
+      "status": "emitida"
+    },
+    {
+      "id": 1796391627936,
+      "numero": "FAT-0308",
+      "encId": 1796341921258,
+      "clienteNome": "Monreale - D.C. Turismo Ltda.",
+      "clienteDoc": "01.204.495/0001-33",
+      "clienteTel": "",
+      "clienteEnd": "Av. Leonor Furlaneto Delgado, 3033",
+      "data": "2026-12-03",
+      "vencimento": "2026-12-03",
+      "pagamento": "pix",
+      "itens": [
+        {
+          "nome": "Bolo de fubá VEG",
+          "qtd": 1,
+          "preco": 45
+        },
+        {
+          "nome": "Bolo de laranja VEG",
+          "qtd": 1,
+          "preco": 45
+        }
+      ],
+      "frete": 0,
+      "subtotal": 90,
+      "total": 90,
+      "dataEmissao": "2026-12-04",
+      "status": "emitida"
     }
   ],
   "_movEstoque": [
@@ -37892,6 +37965,60 @@
       "qtd": 2,
       "ref": "FAT-0306",
       "clienteNome": "Nacional Hotel"
+    },
+    {
+      "tipo": "saida",
+      "data": "2026-12-04",
+      "prodId": 1775338517548,
+      "prodNome": "Bolo de banana VEG",
+      "qtd": 1,
+      "ref": "FAT-0307",
+      "clienteNome": "Monreale - D.C. Turismo Ltda."
+    },
+    {
+      "tipo": "saida",
+      "data": "2026-12-04",
+      "prodId": 1775338141847,
+      "prodNome": "Bolo de fubá VEG",
+      "qtd": 1,
+      "ref": "FAT-0307",
+      "clienteNome": "Monreale - D.C. Turismo Ltda."
+    },
+    {
+      "tipo": "saida",
+      "data": "2026-12-04",
+      "prodId": 1775412700553,
+      "prodNome": "Pão fatiado milho",
+      "qtd": 1,
+      "ref": "FAT-0307",
+      "clienteNome": "Monreale - D.C. Turismo Ltda."
+    },
+    {
+      "tipo": "saida",
+      "data": "2026-12-04",
+      "prodId": 1775337237472,
+      "prodNome": "Bolo de cenoura C/cob",
+      "qtd": 1,
+      "ref": "FAT-0307",
+      "clienteNome": "Monreale - D.C. Turismo Ltda."
+    },
+    {
+      "tipo": "saida",
+      "data": "2026-12-04",
+      "prodId": 1775338141847,
+      "prodNome": "Bolo de fubá VEG",
+      "qtd": 1,
+      "ref": "FAT-0308",
+      "clienteNome": "Monreale - D.C. Turismo Ltda."
+    },
+    {
+      "tipo": "saida",
+      "data": "2026-12-04",
+      "prodId": 1775337842248,
+      "prodNome": "Bolo de laranja VEG",
+      "qtd": 1,
+      "ref": "FAT-0308",
+      "clienteNome": "Monreale - D.C. Turismo Ltda."
     }
   ],
   "_exportSeq": 50,
