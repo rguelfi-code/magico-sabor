@@ -15395,7 +15395,7 @@
       "total": 345,
       "status": "entregue",
       "dataRegistro": "2026-12-03",
-      "entregue": false,
+      "entregue": true,
       "recebido": false,
       "dataRecebimento": null
     },
@@ -31642,7 +31642,8 @@
       "subtotal": 345,
       "total": 345,
       "dataEmissao": "2026-12-04",
-      "status": "emitida"
+      "status": "emitida",
+      "enviada": false
     },
     {
       "id": 1796391433475,
@@ -31686,7 +31687,8 @@
       "subtotal": 215,
       "total": 215,
       "dataEmissao": "2026-12-04",
-      "status": "emitida"
+      "status": "emitida",
+      "enviada": false
     },
     {
       "id": 1796391627936,
@@ -31715,7 +31717,8 @@
       "subtotal": 90,
       "total": 90,
       "dataEmissao": "2026-12-04",
-      "status": "emitida"
+      "status": "emitida",
+      "enviada": false
     }
   ],
   "_movEstoque": [
