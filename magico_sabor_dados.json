@@ -531,7 +531,7 @@
       "veg": false,
       "sd": true,
       "dataCadastro": "2026-04-04",
-      "estoque": 0
+      "estoque": -1
     },
     {
       "id": 1777303927116,
@@ -680,7 +680,8 @@
       "sl": true,
       "veg": false,
       "sd": true,
-      "dataCadastro": "2026-04-27"
+      "dataCadastro": "2026-04-27",
+      "estoque": -1
     },
     {
       "id": 1775338653153,
@@ -15507,8 +15508,9 @@
       ],
       "subtotal": 140,
       "total": 140,
-      "status": "aberto",
-      "dataRegistro": "2026-12-05"
+      "status": "entregue",
+      "dataRegistro": "2026-12-05",
+      "entregue": false
     }
   ],
   "precificados": [
@@ -31749,6 +31751,35 @@
       "dataEmissao": "2026-12-04",
       "status": "emitida",
       "enviada": false
+    },
+    {
+      "id": 1796483737911,
+      "numero": "FAT-0309",
+      "encId": 1796483726947,
+      "clienteNome": "Nacional Hotel",
+      "clienteDoc": "—",
+      "clienteTel": "(35) 99937 2003",
+      "clienteEnd": "",
+      "data": "2026-12-05",
+      "vencimento": "2026-12-05",
+      "pagamento": "pix",
+      "itens": [
+        {
+          "nome": "Bolo de chocolate ZERO - C/cob",
+          "qtd": 1,
+          "preco": 75
+        },
+        {
+          "nome": "Bolo de cenoura ZERO",
+          "qtd": 1,
+          "preco": 65
+        }
+      ],
+      "frete": 0,
+      "subtotal": 140,
+      "total": 140,
+      "dataEmissao": "2026-12-05",
+      "status": "emitida"
     }
   ],
   "_movEstoque": [
@@ -38052,6 +38083,24 @@
       "qtd": 1,
       "ref": "FAT-0308",
       "clienteNome": "Monreale - D.C. Turismo Ltda."
+    },
+    {
+      "tipo": "saida",
+      "data": "2026-12-05",
+      "prodId": 1777304108502,
+      "prodNome": "Bolo de chocolate ZERO - C/cob",
+      "qtd": 1,
+      "ref": "FAT-0309",
+      "clienteNome": "Nacional Hotel"
+    },
+    {
+      "tipo": "saida",
+      "data": "2026-12-05",
+      "prodId": 1775337315853,
+      "prodNome": "Bolo de cenoura ZERO",
+      "qtd": 1,
+      "ref": "FAT-0309",
+      "clienteNome": "Nacional Hotel"
     }
   ],
   "_exportSeq": 50,
