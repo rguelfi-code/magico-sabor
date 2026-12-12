@@ -87,6 +87,18 @@
   .form-group input.erro { border-color:#a93226 !important; background:#fff8f8; }
   .form-group .erro-msg { font-size:11px; color:#a93226; font-weight:600; margin-top:2px; display:none; }
   .form-group .erro-msg.visivel { display:block; }
+  .form-group select.erro,.form-group textarea.erro { border-color:#a93226 !important; background:#fff8f8; }
+  .obrigatorio { color:#a93226; font-weight:800; }
+  .resumo-erros { display:none; background:#fff3f3; border:2px solid #d98880; color:#7b241c; border-radius:10px; padding:12px 16px; margin:0 0 16px; font-size:14px; font-weight:600; }
+  .resumo-erros.visivel { display:block; }
+  .resumo-erros ul { margin:6px 0 0 18px; }
+  .erro-inline { display:block; font-size:12px; color:#a93226; font-weight:700; margin-top:4px; }
+  .aviso-preco { display:none; margin-top:8px; border-radius:8px; padding:9px 12px; font-size:13px; font-weight:700; }
+  .aviso-preco.visivel { display:block; }
+  .aviso-preco.abaixo-custo { background:#fff3f3; border:2px solid #d98880; color:#7b241c; }
+  .aviso-preco.ok { background:#eef7e8; border:2px solid #9ccc65; color:#2e5b1e; }
+  .item-preco-manual { width:104px; border:2px solid var(--verde-claro); border-radius:8px; padding:8px; font-family:'Jost',sans-serif; }
+  .item-preco-manual.erro { border-color:#a93226; background:#fff8f8; }
   .form-actions { display:flex; gap:10px; margin-top:20px; justify-content:flex-end; }
   .peso-wrap { display:flex; }
   .peso-wrap input { border-radius:8px 0 0 8px; flex:1; border-right:none; }
@@ -446,14 +458,15 @@
       <span>Rosana Palestino · Confeitaria Saudável</span>
     </div>
   </div>
-  <div class="badges"><span class="badge">🌾 Sem Glúten</span><span class="badge">🥛 Sem Lactose</span></div>
+  <div class="badges"><span class="badge">✅ v11 corrigida</span><span class="badge">🌾 Sem Glúten</span><span class="badge">🥛 Sem Lactose</span></div>
 </header>
 
 <div id="bannerSalvar" style="display:none;position:fixed;top:0;left:0;right:0;z-index:9998;background:#c0392b;color:#fff;text-align:center;padding:10px 16px;font-family:'Jost',sans-serif;font-weight:700;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,0.3);">
-  ⚠️ Dados alterados — salvando no GitHub automaticamente em 3 segundos...
+  <span id="bannerSalvarTexto">Dados alterados — salvando neste aparelho...</span>
   <button onclick="document.getElementById('bannerSalvar').style.display='none'" style="margin-left:16px;padding:4px 12px;background:rgba(255,255,255,0.2);border:2px solid #fff;border-radius:6px;color:#fff;font-family:'Jost',sans-serif;font-size:13px;cursor:pointer;">✕ Fechar</button>
 </div>
-  <span id="statusSalvo" style="font-weight:700;color:#888;">💾 Não conectado ao GitHub</span>
+<div class="dados-bar">
+  <span id="statusSalvo" style="font-weight:700;color:#888;">💾 Dados salvos neste aparelho; GitHub não conectado</span>
   <button class="btn-exportar" onclick="configurarGitHub()" id="btnGitHub" style="background:#1a1a2e;">⚙️ Configurar GitHub</button>
   <button class="btn-importar" onclick="importarViaBtn()" style="background:#7a7a7a;color:#fff;font-size:12px;" title="Usar apenas para restaurar backup">📤 Restaurar backup</button>
   <button class="btn-exportar" onclick="exportarDados()" style="background:#7a7a7a;font-size:12px;" title="Baixar cópia local de segurança">📥 Cópia local</button>
@@ -483,7 +496,7 @@
   <div class="form-panel" id="formProduto">
     <h3>✨ Novo Produto</h3>
     <div class="form-grid">
-      <div class="form-group"><label>Nome do Produto</label><input type="text" id="pNome" placeholder="Ex: Bolo de Chocolate"></div>
+      <div class="form-group"><label>Nome do Produto <span class="obrigatorio">*</span></label><input type="text" id="pNome" placeholder="Ex: Bolo de Chocolate"></div>
       <div class="form-group"><label>Categoria</label>
         <select id="pCategoria">
           <option value="">Selecione...</option>
@@ -502,11 +515,11 @@
         <div class="medida-label" id="medidaHint">Ex: bolos, pães — informe o peso total</div>
       </div>
       <div class="form-group medida-section visible" id="secPeso">
-        <label>Peso do Produto</label>
+        <label>Peso do Produto <span class="obrigatorio">*</span></label>
         <div class="peso-wrap"><input type="number" id="pPeso" placeholder="Ex: 800" step="0.01" min="0"><select id="pPesoUn"><option value="g">g</option><option value="kg">kg</option></select></div>
       </div>
       <div class="form-group medida-section" id="secQtd">
-        <label>Quantidade por Embalagem</label>
+        <label>Quantidade por Embalagem <span class="obrigatorio">*</span></label>
         <div class="peso-wrap"><input type="number" id="pQtd" placeholder="Ex: 12" min="1" step="1"><select id="pQtdUn" style="width:90px;"><option value="un">un</option><option value="pares">pares</option><option value="dz">dúzia</option></select></div>
       </div>
       <div class="form-group"><label>Tempo de Preparo</label><input type="text" id="pTempo" placeholder="Ex: 1h 30min"></div>
@@ -527,12 +540,12 @@
   <div class="form-panel" id="formIngrediente">
     <h3>🌿 Novo Ingrediente</h3>
     <div class="form-grid">
-      <div class="form-group"><label>Nome</label><input type="text" id="iNome" placeholder="Ex: Farinha de Arroz"></div>
-      <div class="form-group"><label>Unidade</label>
+      <div class="form-group"><label>Nome <span class="obrigatorio">*</span></label><input type="text" id="iNome" placeholder="Ex: Farinha de Arroz"></div>
+      <div class="form-group"><label>Unidade <span class="obrigatorio">*</span></label>
         <select id="iUnidade"><option value="">Selecione...</option><option value="kg" selected>kg</option><option value="g">g</option><option value="L">L</option><option value="ml">ml</option><option value="un">Unidade</option><option value="cx">Caixa</option><option value="pct">Pacote</option></select>
       </div>
       <div class="form-group"><label>Estoque</label><input type="number" id="iEstoque" placeholder="Ex: 5" step="0.01"></div>
-      <div class="form-group"><label>Custo por Unidade (R$)</label><input type="number" id="iCusto" placeholder="Ex: 12.90" step="0.01"></div>
+      <div class="form-group"><label>Custo por Unidade (R$) <span class="obrigatorio">*</span></label><input type="number" id="iCusto" placeholder="Ex: 12.90" step="0.01"></div>
       <div class="form-group"><label>Estoque Mínimo</label><input type="number" id="iMinimo" placeholder="Ex: 2" step="0.01"></div>
       <div class="form-group"><label>Fornecedor</label><input type="text" id="iFornecedor" placeholder="Ex: Mercado Natural"></div>
       <div class="form-group full"><label>Restrições</label>
@@ -548,7 +561,7 @@
   <div class="form-panel" id="formEmbalagem">
     <h3>📦 Nova Embalagem</h3>
     <div class="form-grid">
-      <div class="form-group"><label>Nome da Embalagem</label><input type="text" id="embNomeTexto" placeholder="Ex: Caixa Kraft G, Saco Celofane..."></div>
+      <div class="form-group"><label>Nome da Embalagem <span class="obrigatorio">*</span></label><input type="text" id="embNomeTexto" placeholder="Ex: Caixa Kraft G, Saco Celofane..."></div>
       <div class="form-group"><label>Categoria / Tipo</label>
         <select id="embTipo">
           <option value="">Selecione...</option>
@@ -561,7 +574,7 @@
       <div class="form-group"><label>Unidade</label>
         <select id="embUnidade"><option value="un">Unidade</option><option value="pct">Pacote</option><option value="cx">Caixa</option><option value="rolo">Rolo</option><option value="m">Metro</option></select>
       </div>
-      <div class="form-group"><label>Custo por Unidade (R$)</label><input type="number" id="embCusto" placeholder="Ex: 1.80" step="0.01"></div>
+      <div class="form-group"><label>Custo por Unidade (R$) <span class="obrigatorio">*</span></label><input type="number" id="embCusto" placeholder="Ex: 1.80" step="0.01"></div>
       <div class="form-group"><label>Estoque</label><input type="number" id="embEstoque" placeholder="Ex: 50" step="1"></div>
       <div class="form-group"><label>Estoque Mínimo</label><input type="number" id="embMinimo" placeholder="Ex: 10" step="1"></div>
       <div class="form-group full"><label>Fornecedor</label><input type="text" id="embFornecedor" placeholder="Ex: Casa das Embalagens"></div>
@@ -574,7 +587,7 @@
   <div class="form-panel" id="formComponente">
     <h3>🧪 Novo Componente</h3>
     <div class="form-grid">
-      <div class="form-group"><label>Nome do Componente</label><input type="text" id="compNome" placeholder="Ex: Creme de Baunilha, Ganache..."></div>
+      <div class="form-group"><label>Nome do Componente <span class="obrigatorio">*</span></label><input type="text" id="compNome" placeholder="Ex: Creme de Baunilha, Ganache..."></div>
       <div class="form-group"><label>Categoria</label>
         <select id="compCategoria">
           <option value="">Selecione...</option>
@@ -587,7 +600,7 @@
           <option value="outro">📦 Outro</option>
         </select>
       </div>
-      <div class="form-group full"><label>Rendimento</label>
+      <div class="form-group full"><label>Rendimento <span class="obrigatorio">*</span></label>
         <div class="peso-wrap">
           <input type="number" id="compRendimento" placeholder="Auto" min="0.001" step="0.001" oninput="compRendimentoEditado=true;calcularComp();" style="border-radius:8px 0 0 8px;">
           <select id="compRendimentoUn" style="width:80px;border-radius:0 8px 8px 0;background:#eef5e8;font-weight:700;color:#3d5c2a;border:2px solid var(--verde-claro);">
@@ -599,9 +612,9 @@
             <option value="porções">porções</option>
           </select>
         </div>
-        <span style="font-size:11px;color:#aaa;font-style:italic;">Padrão: soma das quantidades dos ingredientes. <button type="button" id="btnRendAuto" onclick="resetRendAuto()" style="background:none;border:none;color:var(--dourado);font-size:11px;cursor:pointer;text-decoration:underline;padding:0;">↩ Usar automático</button></span>
+        <span style="font-size:11px;color:#aaa;font-style:italic;">Padrão: soma das quantidades dos ingredientes, convertidas para a unidade do rendimento (ex.: 0,5 kg = 500 g). <span id="compConversaoAviso" style="color:#a93226;font-weight:700;"></span> <button type="button" id="btnRendAuto" onclick="resetRendAuto()" style="background:none;border:none;color:var(--dourado);font-size:11px;cursor:pointer;text-decoration:underline;padding:0;">↩ Usar automático</button></span>
       </div>
-      <div class="form-group full"><label>🌿 Ingredientes do Componente</label>
+      <div class="form-group full"><label>🌿 Ingredientes do Componente <span class="obrigatorio">*</span></label>
         <div class="ing-lista" id="compIngLista"><div class="ing-vazio">Adicione ingredientes.</div></div>
         <button class="btn-add btn-add-ing" onclick="addIngComp()" style="margin-top:8px;">＋ Ingrediente</button>
       </div>
@@ -641,7 +654,7 @@
   <div class="dois-paineis">
     <div class="painel">
       <h3>🧾 Receita do Produto</h3>
-      <div class="form-group"><label>Produto</label>
+      <div class="form-group"><label>Produto <span class="obrigatorio">*</span></label>
         <div style="display:flex;gap:8px;align-items:center;">
           <select id="selProduto" onchange="onProdutoChange()" style="flex:1;"></select>
           <button type="button" onclick="trocarProduto()" title="Trocar produto sem apagar a receita" style="background:#5d6d7e;color:#fff;border:none;border-radius:8px;padding:10px 14px;font-family:'Jost',sans-serif;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;">🔄 Trocar</button>
@@ -649,7 +662,7 @@
         <span id="trocarHint" style="display:none;font-size:11px;color:var(--dourado);font-style:italic;">Selecione o novo produto e clique em ✔ Confirmar para manter a receita atual.</span>
       </div>
       <div class="form-group">
-        <label>🍽️ Rendimento da Receita</label>
+        <label>🍽️ Rendimento da Receita <span class="obrigatorio">*</span></label>
         <div class="peso-wrap">
           <input type="number" id="rendimento" placeholder="Ex: 12" min="1" step="1" oninput="calcular()" style="border-radius:8px 0 0 8px;">
           <select id="rendimentoUn" style="width:110px;border-radius:0 8px 8px 0;background:#eef5e8;font-weight:700;color:#3d5c2a;border-left:2px solid var(--verde-claro);border:2px solid var(--verde-claro);">
@@ -660,25 +673,25 @@
             <option value="g">g</option>
           </select>
         </div>
-        <span style="font-size:11px;color:#aaa;font-style:italic;">Informe quantas porções/unidades a receita rende. O custo será dividido pelo rendimento.</span>
+        <span style="font-size:11px;color:#aaa;font-style:italic;">Modelo único: informe nas listas as <strong>quantidades totais da receita inteira</strong> (ingredientes, componentes e embalagens). O custo total será dividido por este rendimento para obter o custo por unidade.</span><div id="modeloRendimentoAviso" class="aviso-preco" role="alert"></div>
       </div>
       <div class="form-group">
         <label>📦 Unidades por Embalagem</label>
         <div style="display:flex;align-items:center;gap:10px;">
           <input type="number" id="qtdEmbalada" value="1" min="1" step="1" oninput="calcular()" style="width:100px;border:2px solid var(--dourado-claro);border-radius:8px;padding:9px 12px;font-family:'Jost',sans-serif;font-size:15px;font-weight:700;color:var(--dourado);background:#fffdf5;outline:none;">
-          <span style="font-size:12px;color:var(--texto-ter);">produtos por embalagem</span>
+          <span style="font-size:12px;color:var(--texto-ter);">produtos por embalagem</span><span id="embQtdHint" style="font-size:12px;color:var(--texto-ter);"></span>
         </div>
-        <span style="font-size:11px;color:#aaa;font-style:italic;">Padrão = 1 (embalagem individual). Se embalar grupos, indique quantos produtos por embalagem.</span>
+        <span style="font-size:11px;color:#aaa;font-style:italic;">Serve para conferir quantas embalagens a receita inteira precisa. Na lista de embalagens, informe a quantidade total de embalagens da receita.</span>
       </div>
-      <div class="form-group"><label>🌿 Ingredientes</label><div class="ing-lista" id="ingLista"><div class="ing-vazio">Adicione ingredientes.</div></div><button class="btn-add btn-add-ing" onclick="addItemPrec('ing')">＋ Ingrediente</button>
+      <div class="form-group"><label>🌿 Ingredientes — quantidade total da receita</label><div class="ing-lista" id="ingLista"><div class="ing-vazio">Adicione ingredientes.</div></div><button class="btn-add btn-add-ing" onclick="addItemPrec('ing')">＋ Ingrediente</button>
         <div id="ingTotais" style="display:none;background:#f4f8f0;border-radius:8px;padding:9px 14px;margin-top:8px;display:flex;gap:20px;flex-wrap:wrap;">
-          <span style="font-size:13px;color:var(--texto-sec);">Total ingredientes + componentes: <strong id="ingTotalQtd" style="color:var(--verde-escuro);">—</strong></span>
-          <span style="font-size:13px;color:var(--texto-sec);">Custo c/ perda: <strong id="ingTotalCusto" style="color:var(--verde-escuro);">—</strong></span>
-          <span style="font-size:13px;color:var(--texto-sec);">Preço/g: <strong id="ingPrecoPorGrama" style="color:var(--marrom);">—</strong></span>
+          <span style="font-size:13px;color:var(--texto-sec);">Peso/volume total (ingredientes + componentes): <strong id="ingTotalQtd" style="color:var(--verde-escuro);">—</strong></span>
+          <span style="font-size:13px;color:var(--texto-sec);">Custo da receita c/ perda (inclui embalagem): <strong id="ingTotalCusto" style="color:var(--verde-escuro);">—</strong></span>
+          <span style="font-size:13px;color:var(--texto-sec);">Custo por g/ml c/ perda: <strong id="ingPrecoPorGrama" style="color:var(--marrom);">—</strong></span>
         </div>
       </div>
-      <div class="form-group"><label>🧪 Componentes</label><div class="ing-lista" id="compLista"><div class="ing-vazio">Adicione componentes.</div></div><button class="btn-add" style="background:#7d5ba6;" onclick="addItemPrec('comp')">＋ Componente</button></div>
-      <div class="form-group"><label>📦 Embalagem</label><div class="ing-lista" id="embLista"><div class="ing-vazio">Adicione embalagem.</div></div><button class="btn-add btn-add-emb" onclick="addItemPrec('emb')">＋ Embalagem</button></div>
+      <div class="form-group"><label>🧪 Componentes — quantidade total da receita</label><div class="ing-lista" id="compLista"><div class="ing-vazio">Adicione componentes.</div></div><button class="btn-add" style="background:#7d5ba6;" onclick="addItemPrec('comp')">＋ Componente</button></div>
+      <div class="form-group"><label>📦 Embalagem — quantidade total da receita</label><div class="ing-lista" id="embLista"><div class="ing-vazio">Adicione embalagem.</div></div><button class="btn-add btn-add-emb" onclick="addItemPrec('emb')">＋ Embalagem</button></div>
       <div class="excecao-toggle" id="excecaoToggle" onclick="toggleExcecao()"><span>⚠️ Ajuste Excepcional de Percentuais</span><span class="seta">▼</span></div>
       <div class="excecao-painel" id="excecaoPainel">
         <p class="excecao-hint">Deixe em branco para usar o padrão.</p>
@@ -706,8 +719,9 @@
           <div class="preco-sugerido-display" id="precoSugeridoDisplay">R$ 0,00</div>
         </div>
         <div class="preco-real-wrap">
-          <label>✏️ Preço real a ser praticado (por unidade)</label>
-          <input type="number" id="precoFinal" placeholder="R$ 0,00" step="0.01" min="0" oninput="calcularLucroManual()">
+          <label>✏️ Preço real a ser praticado (por unidade) <span class="obrigatorio">*</span></label>
+          <input type="number" id="precoFinal" placeholder="R$ 0,00" step="0.01" min="0" oninput="precoFinalEditadoManual=true;calcularLucroManual()">
+          <div id="precoRealAviso" class="aviso-preco" role="alert"></div>
         </div>
       </div>
       <button class="btn-salvar-prec" onclick="salvarPrecificacao()">💾 Salvar Precificação</button>
@@ -734,10 +748,10 @@
     <h3>📋 Nova Encomenda</h3>
     <div class="enc-layout">
       <div class="enc-col">
-        <div class="form-group"><label>Cliente</label><select id="eCliente" onchange="preencherEndereco()"><option value="">Selecione...</option></select></div>
-        <div class="form-group"><label>Data de Entrega / Retirada</label><input type="date" id="eData" onchange="validarDatas()"></div>
+        <div class="form-group"><label>Cliente <span class="obrigatorio">*</span></label><select id="eCliente" onchange="preencherEndereco()"><option value="">Selecione...</option></select></div>
+        <div class="form-group"><label>Data de Entrega / Retirada <span class="obrigatorio">*</span></label><input type="date" id="eData" onchange="validarDatas()"></div>
         <div class="form-group">
-          <label>Data de Vencimento do Pagamento</label>
+          <label>Data de Vencimento do Pagamento <span class="obrigatorio">*</span></label>
           <input type="date" id="eVencimento" onchange="validarDatas()">
           <span class="erro-msg" id="erroVencimento">⚠️ Vencimento não pode ser anterior à data de entrega</span>
         </div>
@@ -749,7 +763,7 @@
       </div>
       <div class="enc-col">
         <div class="col-produtos">
-          <div class="col-produtos-titulo"><span>🛍️</span> Produtos da Encomenda</div>
+          <div class="col-produtos-titulo"><span>🛍️</span> Produtos da Encomenda <span class="obrigatorio">*</span></div><div style="font-size:12px;color:var(--texto-ter);margin:4px 0 8px;">Produto sem precificação exige preço manual maior que zero.</div>
           <div class="itens-lista" id="itensLista"><div class="itens-vazio">Clique no botão abaixo para adicionar produtos</div></div>
           <button class="btn-add-produto" onclick="addItemEnc()">＋ Adicionar Produto</button>
         </div>
@@ -768,8 +782,8 @@
   <div class="form-panel" id="formCliente">
     <h3>👤 Novo Cliente</h3>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-      <div class="form-group"><label>Nome</label><input type="text" id="cNome" placeholder="Nome completo"></div>
-      <div class="form-group"><label>WhatsApp / Telefone</label><input type="text" id="cTel" placeholder="(35) 99999 9999" value="(35) " oninput="formatarTelefone(this)" maxlength="15"></div>
+      <div class="form-group"><label>Nome <span class="obrigatorio">*</span></label><input type="text" id="cNome" placeholder="Nome completo"></div>
+      <div class="form-group"><label>WhatsApp / Telefone <span class="obrigatorio">*</span></label><input type="text" id="cTel" placeholder="(35) 99999 9999" value="(35) " oninput="formatarTelefone(this)" maxlength="15"></div>
       <div class="form-group"><label>CPF / CNPJ</label><input type="text" id="cDoc" placeholder="000.000.000-00 ou 00.000.000/0001-00" oninput="formatarDoc(this)" maxlength="18"></div>
       <div class="form-group"><label>E-mail</label><input type="email" id="cEmail" placeholder="email@exemplo.com"></div>
       <div class="form-group"><label>Bairro / Cidade</label><input type="text" id="cBairro" placeholder="Ex: Centro, Poços de Caldas" value="Poços de Caldas"></div>
@@ -1153,7 +1167,7 @@
   </div>
 </div>
 
-<footer>Mágico Sabor · Rosana Palestino · Sistema de Gestão v9.0</footer>
+<footer>Mágico Sabor · Rosana Palestino · Sistema de Gestão v11 corrigida</footer>
 
 <!-- MODAL ÍNDICE NAVEGÁVEL -->
 <div class="indice-overlay" id="indiceOverlay" onclick="if(event.target===this)fecharIndice()">
@@ -1171,6 +1185,176 @@ var dados = {produtos:[], ingredientes:[], embalagens:[], componentes:[], client
 var crSaldosIni = {};
 var crParciais = {};
 
+/* MS_CORRECOES_PURAS_INICIO */
+// Produção corrigida: namespace novo para não reutilizar os dados locais antigos da versão paralela.
+var MS_STORAGE_PREFIX = 'msV11CorrigidaProducao:';
+var MS_KEYS = {
+  dados: MS_STORAGE_PREFIX+'dados',
+  dadosHora: MS_STORAGE_PREFIX+'dadosHora',
+  syncPendente: MS_STORAGE_PREFIX+'syncPendente',
+  token: MS_STORAGE_PREFIX+'ghToken',
+  backupDia: MS_STORAGE_PREFIX+'backupDia',
+  importar: MS_STORAGE_PREFIX+'importar',
+  autoSaveFile: MS_STORAGE_PREFIX+'autoSaveFile'
+};
+var MS_UNIDADES = {
+  kg:{familia:'massa',base:'g',fator:1000}, g:{familia:'massa',base:'g',fator:1},
+  l:{familia:'volume',base:'ml',fator:1000}, ml:{familia:'volume',base:'ml',fator:1},
+  un:{familia:'unidade',base:'un',fator:1}, unidade:{familia:'unidade',base:'un',fator:1},
+  unidades:{familia:'unidade',base:'un',fator:1}, 'porções':{familia:'unidade',base:'un',fator:1},
+  porcoes:{familia:'unidade',base:'un',fator:1}, fatias:{familia:'unidade',base:'un',fator:1}
+};
+function msNormalizarUnidade(u){return String(u||'').trim().toLowerCase();}
+function msConverterQuantidade(qtd,de,para){
+  var valor=Number(qtd); if(!isFinite(valor))return null;
+  var a=MS_UNIDADES[msNormalizarUnidade(de)], b=MS_UNIDADES[msNormalizarUnidade(para)];
+  if(!a||!b||a.familia!==b.familia)return null;
+  return valor*a.fator/b.fator;
+}
+function msQuantidadeBase(qtd,unidade){
+  var info=MS_UNIDADES[msNormalizarUnidade(unidade)]; var valor=Number(qtd);
+  if(!info||!isFinite(valor))return null;
+  return {valor:valor*info.fator,base:info.base,familia:info.familia};
+}
+function msSomaConvertida(itens,unidadeDestino){
+  var total=0, ok=true, incompativeis=[];
+  (itens||[]).forEach(function(item){
+    if(!item||!(Number(item.qtd)>0))return;
+    var convertido=msConverterQuantidade(item.qtd,item.unidade,unidadeDestino);
+    if(convertido===null){ok=false;incompativeis.push(item);}else total+=convertido;
+  });
+  return {total:total,ok:ok,incompativeis:incompativeis};
+}
+function msCalcularPrecificacaoPure(entrada){
+  var cI=Number(entrada.custoIngredientes)||0, cC=Number(entrada.custoComponentes)||0, cE=Number(entrada.custoEmbalagens)||0;
+  var mp=cI+cC+cE;
+  var perda=Math.min(99,Math.max(0,Number(entrada.perda)||0));
+  var mao=Math.max(0,Number(entrada.maoObra)||0), op=Math.max(0,Number(entrada.operacional)||0);
+  var margem=Math.min(99,Math.max(0,Number(entrada.margem)||0));
+  var rend=Number(entrada.rendimento)>0?Number(entrada.rendimento):1;
+  // Regra única/auditável: a perda incide sobre o subtotal completo, incluindo embalagem.
+  var custoComPerda=mp/(1-perda/100);
+  var valorMao=custoComPerda*mao/100, valorOp=custoComPerda*op/100;
+  var custoTotal=custoComPerda+valorMao+valorOp;
+  var custoUnit=custoTotal/rend;
+  var precoSugerido=custoUnit/(1-margem/100);
+  return {custoIngredientes:cI,custoComponentes:cC,custoEmbalagens:cE,subtotal:mp,perda:perda,maoObra:mao,operacional:op,margem:margem,rendimento:rend,custoComPerda:custoComPerda,valorMaoObra:valorMao,valorOperacional:valorOp,custoTotal:custoTotal,custoUnit:custoUnit,precoSugerido:precoSugerido,lucroUnit:precoSugerido-custoUnit};
+}
+function msMargemReal(preco,custoUnit){
+  preco=Number(preco)||0; custoUnit=Number(custoUnit)||0;
+  return {lucro:preco-custoUnit,margem:preco>0?((preco-custoUnit)/preco*100):0,abaixoDoCusto:preco>0&&preco<custoUnit};
+}
+function msValidarTelefone(tel){
+  var d=String(tel||'').replace(/\D/g,'');
+  return d.length===10||d.length===11;
+}
+function msValidarItensEncomenda(itens){
+  var erros=[];
+  if(!itens||!itens.length)erros.push('Adicione ao menos um produto.');
+  (itens||[]).forEach(function(item,i){
+    var rotulo='Produto '+(i+1);
+    if(!item||!item.prodId)erros.push(rotulo+': selecione o produto.');
+    if(!item||!(Number(item.qtd)>0))erros.push(rotulo+': informe quantidade maior que zero.');
+    if(!item||!(Number(item.preco)>0))erros.push(rotulo+': sem preço. Precifique o produto ou informe um preço manual maior que zero.');
+  });
+  return erros;
+}
+if(typeof window!=='undefined'){
+  window.__MS_CORRECOES__={MS_KEYS:MS_KEYS,msConverterQuantidade:msConverterQuantidade,msQuantidadeBase:msQuantidadeBase,msSomaConvertida:msSomaConvertida,msCalcularPrecificacaoPure:msCalcularPrecificacaoPure,msMargemReal:msMargemReal,msValidarTelefone:msValidarTelefone,msValidarItensEncomenda:msValidarItensEncomenda};
+}
+/* MS_CORRECOES_PURAS_FIM */
+
+var msLocalCarregado=false;
+var msSyncPendente=false;
+try{msSyncPendente=localStorage.getItem(MS_KEYS.syncPendente)==='1';}catch(e){}
+
+function msHoraAtual(){return new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});}
+function msSerializarDados(){
+  dados._crSaldosIni=crSaldosIni;
+  dados._crParciais=crParciais;
+  delete dados._msVersaoParalela;
+  return JSON.stringify(dados,null,2);
+}
+function msAplicarDados(imp){
+  if(!imp||typeof imp!=='object')throw new Error('Arquivo de dados inválido.');
+  ['produtos','ingredientes','embalagens','componentes','clientes','encomendas','precificados','faturas'].forEach(function(k){
+    if(Array.isArray(imp[k]))dados[k]=imp[k];
+  });
+  ['_exportSeq','_historico','_movEstoque'].forEach(function(k){if(imp[k]!==undefined)dados[k]=imp[k];});
+  delete dados._msVersaoParalela;
+  if(imp._crSaldosIni){crSaldosIni={};Object.entries(imp._crSaldosIni).forEach(function(kv){crSaldosIni[Number(kv[0])]=kv[1];});}
+  if(imp._crParciais){crParciais={};Object.entries(imp._crParciais).forEach(function(kv){crParciais[Number(kv[0])]=kv[1];});}
+}
+function msRenderizarTudo(){
+  try{if(typeof migrarDadosInPlace==='function')migrarDadosInPlace();}catch(e){}
+  try{if(typeof ordenarAlfa==='function')['produtos','ingredientes','embalagens','componentes','clientes'].forEach(ordenarAlfa);}catch(e){}
+  ['renderListaCad','renderPrecificados','renderEncomendas','renderClientes','renderFaturas','calcularResumos','initCrPeriodo','renderContasCompleto','renderRelatorios','popularSelectEstoque','initFaturaContador','atualizarSelProduto','atualizarSelCliente'].forEach(function(nome){
+    try{if(typeof window[nome]==='function')window[nome]();}catch(e){console.warn(nome,e);}
+  });
+}
+function msAtualizarBanner(){
+  var banner=document.getElementById('bannerSalvar');
+  var texto=document.getElementById('bannerSalvarTexto');
+  if(!banner||!texto)return;
+  if(msSyncPendente&&typeof GH_TOKEN!=='undefined'&&GH_TOKEN){
+    banner.style.background='#a67c20';
+    texto.textContent='💾 Salvo neste aparelho — sincronização com o GitHub pendente.';
+    banner.style.display='block';
+  }else{
+    banner.style.display='none';
+  }
+}
+function msSalvarLocalImediato(opcoes){
+  opcoes=opcoes||{};
+  try{
+    dados._msLocalAtualizadoEm=new Date().toISOString();
+    var json=msSerializarDados();
+    localStorage.setItem(MS_KEYS.dados,json);
+    localStorage.setItem(MS_KEYS.dadosHora,dados._msLocalAtualizadoEm);
+    if(opcoes.pendenteSync!==undefined){
+      msSyncPendente=!!opcoes.pendenteSync;
+      localStorage.setItem(MS_KEYS.syncPendente,msSyncPendente?'1':'0');
+    }
+    msLocalCarregado=true;
+    msAtualizarBanner();
+    if(!opcoes.silencioso){
+      if(typeof GH_TOKEN!=='undefined'&&GH_TOKEN){
+        setStatus(msSyncPendente?'💾 Salvo neste aparelho às '+msHoraAtual()+' — sincronização pendente':'💾 Salvo neste aparelho às '+msHoraAtual(),msSyncPendente?'#a67c20':'#3d5c2a');
+      }else{
+        setStatus('💾 Salvo neste aparelho às '+msHoraAtual()+' — GitHub não conectado','#3d5c2a');
+      }
+    }
+    return true;
+  }catch(e){
+    console.warn('Erro ao salvar localmente:',e);
+    setStatus('⚠️ Não foi possível salvar neste aparelho — baixe uma cópia local agora.','#c0392b');
+    var banner=document.getElementById('bannerSalvar'),texto=document.getElementById('bannerSalvarTexto');
+    if(banner&&texto){banner.style.background='#c0392b';texto.textContent='⚠️ Falha ao salvar neste aparelho. Baixe uma cópia local antes de fechar.';banner.style.display='block';}
+    return false;
+  }
+}
+function msRegistrarAlteracao(){
+  var temGitHub=typeof GH_TOKEN!=='undefined'&&!!GH_TOKEN;
+  msSalvarLocalImediato({pendenteSync:temGitHub});
+  if(temGitHub&&typeof agendarSalvarGitHub==='function')agendarSalvarGitHub(true);
+}
+function msCarregarLocalInicial(){
+  try{
+    var json=localStorage.getItem(MS_KEYS.dados);
+    if(!json)return false;
+    msAplicarDados(JSON.parse(json));
+    msLocalCarregado=true;
+    return true;
+  }catch(e){
+    console.warn('Dados locais ilegíveis; nada foi apagado.',e);
+    setStatus('⚠️ Dados locais ilegíveis — nada foi apagado. Restaure um backup.','#c0392b');
+    return false;
+  }
+}
+function msTemDadosLocais(){
+  return ['produtos','ingredientes','embalagens','componentes','clientes','encomendas','precificados','faturas'].some(function(k){return Array.isArray(dados[k])&&dados[k].length>0;});
+}
+
 // Diagnóstico de erros JS
 window.onerror = function(msg, src, line, col, err){
   document.body.insertAdjacentHTML('afterbegin','<div style="background:red;color:white;padding:20px;font-size:16px;position:fixed;top:0;left:0;right:0;z-index:99999;"><b>ERRO JS:<\/b> '+msg+'<br>Linha: '+line+'<\/div>');
@@ -1180,8 +1364,13 @@ window.onerror = function(msg, src, line, col, err){
 // ===== GITHUB AUTO-SAVE =====
 var GH_USER = 'rguelfi-code';
 var GH_REPO = 'magico-sabor-dados'; // repositório privado de dados
-var GH_FILE = 'magico_sabor_dados.json';
-var GH_TOKEN = localStorage.getItem('msGhToken') || '';
+var GH_FILE = 'magico_sabor_dados.json'; // arquivo principal de produção
+var GH_TOKEN = localStorage.getItem(MS_KEYS.token) || '';
+if(!GH_TOKEN){
+  // Migra somente o token já usado neste navegador; nunca migra os dados locais da versão paralela.
+  GH_TOKEN = localStorage.getItem('msV11Corrigido:ghToken') || localStorage.getItem('msGhToken') || '';
+  if(GH_TOKEN){try{localStorage.setItem(MS_KEYS.token,GH_TOKEN);}catch(e){}}
+}
 var GH_SHA = '';
 var ghSaveTimer = null;
 
@@ -1191,115 +1380,92 @@ function setStatus(msg, cor){
 }
 
 function configurarGitHub(){
-  var token = prompt('Cole aqui o seu token do GitHub (ghp_ ou github_pat_) com acesso de leitura e escrita ao repositório privado magico-sabor-dados:');
-  if(!token || !(token.startsWith('ghp_') || token.startsWith('github_pat_'))){alert('Token inválido!');return;}
-  localStorage.setItem('msGhToken', token);
+  var token = prompt('Cole aqui o seu token do GitHub (ghp_ ou github_pat_). Ele será guardado somente neste navegador e sincronizará '+GH_FILE+' no repositório privado de dados.');
+  if(!token || !(token.startsWith('ghp_')||token.startsWith('github_pat_'))){alert('Token inválido!');return;}
+  localStorage.setItem(MS_KEYS.token, token);
   GH_TOKEN = token;
+  var tinhaDadosLocais=msTemDadosLocais();
+  msSalvarLocalImediato({pendenteSync:tinhaDadosLocais,silencioso:true});
   setStatus('Conectando ao GitHub...', '#a67c20');
-  carregarDoGitHub();
+  if(tinhaDadosLocais){
+    if(confirm('Há dados salvos neste aparelho ainda não sincronizados. Enviar esses dados para '+GH_FILE+' em vez de carregar os dados do GitHub?')){
+      salvarNoGitHub();
+      return;
+    }
+  }
+  carregarDoGitHub(true);
 }
 
 function backupDiario(json){
   // 1º carregamento bem-sucedido do dia: baixa o estado do GitHub (início do dia)
   try{
     var d=new Date(),dia=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-    if(localStorage.getItem('msBackupDia')===dia)return;
+    if(localStorage.getItem(MS_KEYS.backupDia)===dia)return;
     var blob=new Blob([json],{type:'application/json'});
     var a=document.createElement('a');a.href=URL.createObjectURL(blob);
     a.download='magico_sabor_inicio_do_dia_'+dia+'.json';
     document.body.appendChild(a);a.click();document.body.removeChild(a);
     setTimeout(function(){URL.revokeObjectURL(a.href);},5000);
-    localStorage.setItem('msBackupDia',dia);
+    localStorage.setItem(MS_KEYS.backupDia,dia);
   }catch(e){}
 }
 
-async function carregarDoGitHub(){
-  if(!GH_TOKEN){setStatus('Clique em Configurar GitHub para conectar', '#888');return;}
+async function carregarDoGitHub(forcar){
+  if(!GH_TOKEN){
+    setStatus(msLocalCarregado?'💾 Dados salvos neste aparelho — GitHub não conectado':'💾 GitHub não conectado; novos dados serão salvos neste aparelho','#888');
+    return false;
+  }
+  if(msSyncPendente&&!forcar){
+    setStatus('💾 Salvo neste aparelho — sincronização pendente; dados locais não foram substituídos','#a67c20');
+    msAtualizarBanner();
+    return false;
+  }
   try{
     var resp = await fetch('https://api.github.com/repos/'+GH_USER+'/'+GH_REPO+'/contents/'+GH_FILE,{
       headers:{'Authorization':'token '+GH_TOKEN,'Accept':'application/vnd.github.v3+json'}
     });
     if(resp.status === 404){
-      setStatus('GitHub conectado — importe o JSON para começar', '#3d5c2a');
+      GH_SHA='';
+      setStatus('GitHub conectado — nenhum dado remoto ainda; usando dados deste aparelho', '#3d5c2a');
       document.getElementById('btnGitHub').textContent = 'GitHub conectado';
-      return;
+      return true;
     }
     if(!resp.ok){throw new Error('Erro '+resp.status);}
     var data = await resp.json();
     GH_SHA = data.sha;
     var json = decodeURIComponent(escape(atob(data.content.replace(/\n/g,''))));
-    var imp = JSON.parse(json);
-    ['produtos','ingredientes','embalagens','componentes','clientes','encomendas','precificados','faturas'].forEach(function(k){if(imp[k])dados[k]=imp[k];});
-    if(imp._exportSeq)dados._exportSeq=imp._exportSeq;
-    if(imp._crSaldosIni){crSaldosIni={};Object.entries(imp._crSaldosIni).forEach(function(kv){crSaldosIni[Number(kv[0])]=kv[1];});}
-    if(imp._historico)dados._historico=imp._historico;
-    if(imp._movEstoque)dados._movEstoque=imp._movEstoque;
-    if(imp._crParciais){crParciais={};Object.entries(imp._crParciais).forEach(function(kv){crParciais[Number(kv[0])]=kv[1];});}
-    try{if(typeof migrarDadosInPlace==='function')migrarDadosInPlace();}catch(e){}
-    try{if(typeof ordenarAlfa==='function')['produtos','ingredientes','embalagens','componentes','clientes'].forEach(ordenarAlfa);}catch(e){}
-    try{if(typeof renderListaCad==='function')renderListaCad();}catch(e){}
-    try{if(typeof renderPrecificados==='function')renderPrecificados();}catch(e){}
-    try{if(typeof renderEncomendas==='function')renderEncomendas();}catch(e){}
-    try{if(typeof renderClientes==='function')renderClientes();}catch(e){}
-    try{if(typeof renderFaturas==='function')renderFaturas();}catch(e){}
-    try{if(typeof calcularResumos==='function')calcularResumos();}catch(e){}
-    try{if(typeof initCrPeriodo==='function')initCrPeriodo();}catch(e){}
-    try{if(typeof renderContasCompleto==='function')renderContasCompleto();}catch(e){}
-    try{if(typeof renderRelatorios==='function')renderRelatorios();}catch(e){}
-    try{if(typeof popularSelectEstoque==='function')popularSelectEstoque();}catch(e){}
-    try{if(typeof initFaturaContador==='function')initFaturaContador();}catch(e){}
-    var hora = new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
-    setStatus('GitHub conectado — dados carregados '+hora, '#3d5c2a');
+    msAplicarDados(JSON.parse(json));
+    msRenderizarTudo();
+    msSalvarLocalImediato({pendenteSync:false,silencioso:true});
+    setStatus('✅ Sincronizado com o GitHub — dados carregados '+msHoraAtual(), '#3d5c2a');
     document.getElementById('btnGitHub').textContent = 'GitHub conectado';
-    document.getElementById('btnGitHub').onclick = function(){if(confirm('Recarregar dados do GitHub?'))carregarDoGitHub();};
-    var banner=document.getElementById('bannerSalvar');if(banner)banner.style.display='none';
+    document.getElementById('btnGitHub').onclick = function(){if(confirm('Recarregar dados de '+GH_FILE+'? Dados locais pendentes serão substituídos.'))carregarDoGitHub(true);};
+    msAtualizarBanner();
     backupDiario(json);
+    return true;
   }catch(err){
-    // Sem fallback público: os dados ficam somente no repositório privado.
-    setStatus('GitHub privado indisponível — tentando backup local...', '#a67c20');
-    try{
-      throw err;
-    }catch(err2){
-      // Último fallback: carregar do localStorage
-      try{
-        var backup=localStorage.getItem('msDadosBackup');
-        if(backup){
-          var imp3=JSON.parse(backup);
-          ['produtos','ingredientes','embalagens','componentes','clientes','encomendas','precificados','faturas'].forEach(function(k){if(imp3[k])dados[k]=imp3[k];});
-          if(imp3._exportSeq)dados._exportSeq=imp3._exportSeq;
-          if(imp3._historico)dados._historico=imp3._historico;
-          if(imp3._crSaldosIni){crSaldosIni={};Object.entries(imp3._crSaldosIni).forEach(function(kv){crSaldosIni[Number(kv[0])]=kv[1];});}
-          if(imp3._crParciais){crParciais={};Object.entries(imp3._crParciais).forEach(function(kv){crParciais[Number(kv[0])]=kv[1];});}
-          try{if(typeof renderListaCad==="function")renderListaCad();}catch(e){}
-          try{if(typeof renderEncomendas==="function")renderEncomendas();}catch(e){}
-          try{if(typeof renderClientes==="function")renderClientes();}catch(e){}
-          try{if(typeof renderFaturas==="function")renderFaturas();}catch(e){}
-          try{if(typeof calcularResumos==="function")calcularResumos();}catch(e){}
-          try{if(typeof initCrPeriodo==="function")initCrPeriodo();}catch(e){}
-      try{if(typeof renderContasCompleto==="function")renderContasCompleto();}catch(e){}
-      try{if(typeof renderRelatorios==="function")renderRelatorios();}catch(e){}
-      try{if(typeof popularSelectEstoque==="function")popularSelectEstoque();}catch(e){}
-          var backupHora=localStorage.getItem('msDadosBackupHora');
-          setStatus("Dados do backup local carregados"+(backupHora?" ("+new Date(backupHora).toLocaleString('pt-BR')+")":'')+" — GitHub indisponível","#a67c20");
-        } else {
-          setStatus("GitHub indisponível e sem backup local","#c0392b");
-        }
-      }catch(err3){
-        setStatus("Erro ao carregar: "+err3.message,"#c0392b");
-        console.warn("Load error:", err3);
-      }
-    }
+    console.warn('Erro ao carregar GitHub:',err);
+    setStatus(msLocalCarregado?'⚠️ GitHub indisponível — usando dados salvos neste aparelho':'⚠️ GitHub indisponível — novos dados serão salvos neste aparelho','#a67c20');
+    return false;
   }
 }
 
 async function salvarNoGitHub(){
-  if(!GH_TOKEN){setStatus('Sem token — configure o GitHub','#c0392b');return;}
+  // Primeiro garante a cópia local; GitHub é a sincronização principal.
+  if(!GH_TOKEN){
+    msSalvarLocalImediato({pendenteSync:false});
+    return false;
+  }
+  msSalvarLocalImediato({pendenteSync:true,silencioso:true});
   try{
-    dados._crSaldosIni = crSaldosIni;
-    dados._crParciais = crParciais;
-    var json = JSON.stringify(dados, null, 2);
-    // Salvar sempre no localStorage como backup
-    try{localStorage.setItem('msDadosBackup', json);localStorage.setItem('msDadosBackupHora', new Date().toISOString());}catch(le){}
+    if(!GH_SHA){
+      var respSha = await fetch('https://api.github.com/repos/'+GH_USER+'/'+GH_REPO+'/contents/'+GH_FILE,{
+        headers:{'Authorization':'token '+GH_TOKEN,'Accept':'application/vnd.github.v3+json'}
+      });
+      if(respSha.ok){var dataSha=await respSha.json();GH_SHA=dataSha.sha||'';}
+      else if(respSha.status!==404){throw new Error('Erro ao consultar arquivo de dados: '+respSha.status);}
+    }
+    var json = msSerializarDados();
     var encoded = btoa(unescape(encodeURIComponent(json)));
     var body = {
       message: 'Auto-save ' + new Date().toLocaleString('pt-BR'),
@@ -1307,7 +1473,7 @@ async function salvarNoGitHub(){
       committer: {name: 'Magico Sabor', email: 'app@magicosabor.local'}
     };
     if(GH_SHA) body.sha = GH_SHA;
-    setStatus('Salvando...','#a67c20');
+    setStatus('💾 Salvo neste aparelho — sincronizando...','#a67c20');
     var resp = await fetch('https://api.github.com/repos/'+GH_USER+'/'+GH_REPO+'/contents/'+GH_FILE,{
       method: 'PUT',
       headers:{'Authorization':'token '+GH_TOKEN,'Accept':'application/vnd.github.v3+json','Content-Type':'application/json'},
@@ -1319,64 +1485,39 @@ async function salvarNoGitHub(){
     }
     var data = await resp.json();
     GH_SHA = data.content.sha;
-    var hora = new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
-    setStatus('Salvo no GitHub as '+hora, '#3d5c2a');
-    var banner=document.getElementById('bannerSalvar');if(banner)banner.style.display='none';
+    msSalvarLocalImediato({pendenteSync:false,silencioso:true});
+    setStatus('✅ Sincronizado com o GitHub às '+msHoraAtual(), '#3d5c2a');
+    msAtualizarBanner();
+    return true;
   }catch(err){
-    var hora=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
-    setStatus('⚠️ GitHub indisponível — baixando backup local...', '#c0392b');
     console.warn('GitHub save error:', err);
-    try{
-      dados._crSaldosIni = crSaldosIni;
-      dados._crParciais = crParciais;
-      var jsonBackup = JSON.stringify(dados, null, 2);
-      var blob = new Blob([jsonBackup], {type:'application/json'});
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      var ts = new Date().toISOString().replace(/[:.]/g,'-').substring(0,19);
-      a.href = url;
-      a.download = 'magico_sabor_backup_'+ts+'.json';
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(function(){URL.revokeObjectURL(url);if(a.parentNode)a.parentNode.removeChild(a);},3000);
-      setStatus('⚠️ GitHub indisponível — backup salvo automaticamente em '+hora+'. Importe quando voltar!','#c0392b');
-    }catch(dlErr){
-      setStatus('⚠️ GitHub indisponível às '+hora+' — clique em 📥 Cópia local para backup','#c0392b');
-    }
-    throw err;
+    msSalvarLocalImediato({pendenteSync:true,silencioso:true});
+    setStatus('⚠️ Salvo neste aparelho às '+msHoraAtual()+' — sincronização pendente','#a67c20');
+    msAtualizarBanner();
+    return false;
   }
 }
 
-function agendarSalvarGitHub(){
+function agendarSalvarGitHub(jaSalvouLocal){
+  if(!jaSalvouLocal)msSalvarLocalImediato({pendenteSync:!!GH_TOKEN});
   if(!GH_TOKEN)return;
   clearTimeout(ghSaveTimer);
-  setStatus('Alteracoes pendentes...', '#a67c20');
+  setStatus('💾 Salvo neste aparelho — sincronização pendente','#a67c20');
+  msAtualizarBanner();
   ghSaveTimer = setTimeout(salvarNoGitHub, 3000);
 }
 
-// Importar via sessionStorage (recarregamento)
+// Importar via sessionStorage (recarregamento), somente no namespace de produção
 try{
-  var msImport = sessionStorage.getItem('msImport');
+  var msImport = sessionStorage.getItem(MS_KEYS.importar);
   if(msImport){
-    var imp = JSON.parse(msImport);
-    ['produtos','ingredientes','embalagens','componentes','clientes','encomendas','precificados','faturas'].forEach(function(k){if(imp[k])dados[k]=imp[k];});
-    if(imp._exportSeq)dados._exportSeq=imp._exportSeq;
-    if(imp._crSaldosIni){crSaldosIni={};Object.entries(imp._crSaldosIni).forEach(function(kv){crSaldosIni[Number(kv[0])]=kv[1];});}
-    if(imp._crParciais){crParciais={};Object.entries(imp._crParciais).forEach(function(kv){crParciais[Number(kv[0])]=kv[1];});}
-    if(imp._historico)dados._historico=imp._historico;
-    if(imp._movEstoque)dados._movEstoque=imp._movEstoque;
-    sessionStorage.removeItem('msImport');
+    msAplicarDados(JSON.parse(msImport));
+    sessionStorage.removeItem(MS_KEYS.importar);
     window._msRestaurado=true;
-    setTimeout(async function(){
-      if(!GH_TOKEN)return;
-      try{
-        var r=await fetch('https://api.github.com/repos/'+GH_USER+'/'+GH_REPO+'/contents/'+GH_FILE,{headers:{'Authorization':'token '+GH_TOKEN,'Accept':'application/vnd.github.v3+json'}});
-        if(r.ok){var d=await r.json();GH_SHA=d.sha;}
-      }catch(e){}
-      salvarNoGitHub();
-    }, 1500);
+    msSalvarLocalImediato({pendenteSync:!!GH_TOKEN});
+    if(GH_TOKEN)setTimeout(function(){agendarSalvarGitHub(true);},1500);
   }
-}catch(e){}
+}catch(e){console.warn('Erro ao restaurar importação:',e);}
 
 function importarViaBtn(){
   var inp=document.createElement('input');
@@ -1387,7 +1528,7 @@ function importarViaBtn(){
     r.onload=function(e){
       try{
         JSON.parse(e.target.result);
-        sessionStorage.setItem('msImport',e.target.result);
+        sessionStorage.setItem(MS_KEYS.importar,e.target.result);
         location.reload();
       }catch(err){alert('Erro: '+err.message);}
     };
@@ -1398,11 +1539,13 @@ function importarViaBtn(){
   setTimeout(function(){if(inp.parentNode)inp.parentNode.removeChild(inp);},60000);
 }
 
-// Conectar ao GitHub automaticamente se token existir
+// Carregar primeiro o namespace local de produção; dados antigos da versão paralela não são reutilizados.
+var msTinhaLocalInicial = msCarregarLocalInicial();
 if(GH_TOKEN){
-  if(!window._msRestaurado)setTimeout(carregarDoGitHub, 1000);
+  if(!window._msRestaurado&&!msSyncPendente)setTimeout(function(){carregarDoGitHub(false);},1000);
+  else if(msSyncPendente)setTimeout(function(){agendarSalvarGitHub(true);},1000);
 } else {
-  setStatus('Clique em Configurar GitHub para conectar', '#888');
+  setStatus(msTinhaLocalInicial?'💾 Dados salvos neste aparelho — GitHub não conectado':'💾 GitHub não conectado; dados serão salvos neste aparelho', '#888');
 }
 </script>
 <script>
@@ -1445,11 +1588,9 @@ function salvarHistorico(){
   document.querySelectorAll('[id^="hist_"]').forEach(inp=>{const v=parseFloat(inp.value);if(v>0)hist[inp.id.replace('hist_','')]=v;});
   dados._historico=hist;
   mostrarLembreteSalvar();
-  salvarNoGitHub().then(()=>{
+  salvarNoGitHub().then(function(sincronizado){
     renderRelatorios();
-    alert('Historico salvo!');
-  }).catch((err)=>{
-    alert('Erro ao salvar: '+err.message);
+    alert(sincronizado?'Histórico salvo e sincronizado!':'Histórico salvo neste aparelho. Sincronização pendente ou GitHub não conectado.');
   });
 }
 function _graficoLinhaSVG(divId,labels,series){
@@ -1532,14 +1673,14 @@ function hoje(){const d=new Date();d.setHours(0,0,0,0);return d;}
 
 // ===== EXPORT/IMPORT =====
 function mostrarLembreteSalvar(){
-  const banner=document.getElementById('bannerSalvar');
-  if(banner)banner.style.display='block';
+  // Nome mantido por compatibilidade: agora salva localmente de imediato.
+  msRegistrarAlteracao();
 }
 function exportarDados(){
   dados._exportSeq=(dados._exportSeq||0)+1;
   dados._crSaldosIni=crSaldosIni;
   dados._crParciais=crParciais;
-  const banner=document.getElementById('bannerSalvar');if(banner)banner.style.display='none';
+  msSalvarLocalImediato({pendenteSync:!!GH_TOKEN,silencioso:true});
   const seq=String(dados._exportSeq).padStart(3,'0');
   const j=JSON.stringify(dados,null,2);
   const b=new Blob([j],{type:'application/json'});
@@ -1573,29 +1714,11 @@ function importarDados(ev){
   const r=new FileReader();
   r.onload=function(e){
     try{
-      const imp=JSON.parse(e.target.result);
-      if(imp.produtos)dados.produtos=imp.produtos;
-      if(imp.ingredientes)dados.ingredientes=imp.ingredientes;
-      if(imp.embalagens)dados.embalagens=imp.embalagens;
-      if(imp.componentes)dados.componentes=imp.componentes;
-      if(imp.clientes)dados.clientes=imp.clientes;
-      if(imp.encomendas)dados.encomendas=imp.encomendas;
-      if(imp.precificados)dados.precificados=imp.precificados;
-      if(imp.faturas)dados.faturas=imp.faturas;
-      if(imp._exportSeq)dados._exportSeq=imp._exportSeq;
-      if(imp._crSaldosIni){crSaldosIni={};Object.entries(imp._crSaldosIni).forEach(function(kv){crSaldosIni[Number(kv[0])]=kv[1];});}
-      if(imp._crParciais){crParciais={};Object.entries(imp._crParciais).forEach(function(kv){crParciais[Number(kv[0])]=kv[1];});}
+      msAplicarDados(JSON.parse(e.target.result));
       try{migrarDadosInPlace();}catch(me){}
-      try{['produtos','ingredientes','embalagens','componentes','clientes'].forEach(ordenarAlfa);}catch(oe){}
-      try{renderListaCad();}catch(re){}
-      try{renderPrecificados();}catch(re){}
-      try{renderEncomendas();}catch(re){}
-      try{renderClientes();}catch(re){}
-      try{renderFaturas();}catch(re){}
-      try{calcularResumos();}catch(re){}
-      try{initCrPeriodo();}catch(re){}
-      try{initFaturaContador();}catch(re){}
-      alert('✅ Dados importados com sucesso!\nProdutos: '+dados.produtos.length+'\nClientes: '+dados.clientes.length+'\nEncomendas: '+dados.encomendas.length);
+      msRenderizarTudo();
+      msRegistrarAlteracao();
+      alert('✅ Dados importados e salvos neste aparelho!\nProdutos: '+dados.produtos.length+'\nClientes: '+dados.clientes.length+'\nEncomendas: '+dados.encomendas.length);
     }catch(err){alert('❌ Erro ao importar: '+err.message);}
   };
   r.readAsText(f);
@@ -1641,7 +1764,7 @@ let salvandoAgora=false;
 let ultimoNomeArquivo='';
 
 // Persistir fileHandle no IndexedDB
-const DB_NAME='MagicoSaborDB';const DB_STORE='fileHandles';const DB_KEY='autoSaveHandle';
+const DB_NAME='MagicoSaborDB_v11_corrigida_producao';const DB_STORE='fileHandles';const DB_KEY='autoSaveHandleProducao';
 
 function abrirDB(){
   return new Promise((resolve,reject)=>{
@@ -1721,7 +1844,7 @@ async function salvarAgora(){
         suggestedName:ultimoNomeArquivo||'magico_sabor_dados.json',
         types:[{description:'Arquivo JSON',accept:{'application/json':['.json']}}]
       });
-      localStorage.setItem('msAutoSaveFile',fileHandle.name);
+      localStorage.setItem(MS_KEYS.autoSaveFile,fileHandle.name);
       document.getElementById('btnAbrir').textContent='📂 Trocar arquivo';
       setStatus('✅ Auto-save vinculado a '+fileHandle.name,'#3d5c2a');
     }catch(e){if(e.name!=='AbortError')alert('Erro: '+e.message);return;}
@@ -1731,17 +1854,17 @@ async function salvarAgora(){
 }
 
 function agendarAutoSave(){
+  // A cópia local já é imediata; arquivo vinculado é apenas uma cópia adicional.
+  msSalvarLocalImediato({pendenteSync:!!GH_TOKEN,silencioso:true});
   if(!fileHandle)return;
   clearTimeout(autoSaveTimer);
-  setStatus('✏️ Alterações pendentes...','#a67c20');
   autoSaveTimer=setTimeout(()=>_gravarArquivo(),2000);
 }
 
 window.addEventListener('beforeunload',(e)=>{
-  if(fileHandle&&document.getElementById('statusSalvo')?.textContent?.includes('pendente')){
-    _gravarArquivo();
+  if(msSyncPendente){
     e.preventDefault();
-    e.returnValue='Há alterações não salvas. Deseja sair?';
+    e.returnValue='Os dados estão salvos neste aparelho, mas a sincronização está pendente.';
   }
 });
 
@@ -1819,6 +1942,69 @@ function irParaItem(tipo,id){
     editarPrec(id);
   }
 }
+
+function msEscapeHtml(v){return String(v??'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function msLimparErros(formId){
+  const form=document.getElementById(formId);if(!form)return;
+  form.querySelectorAll('.resumo-erros').forEach(el=>el.remove());
+  form.querySelectorAll('.erro-inline').forEach(el=>el.remove());
+  form.querySelectorAll('.erro').forEach(el=>el.classList.remove('erro'));
+}
+function msMostrarErros(formId,erros){
+  const form=document.getElementById(formId);
+  msLimparErros(formId);
+  if(!erros||!erros.length)return true;
+  let primeiro=null;
+  erros.forEach(function(erro){
+    const campo=erro.id?document.getElementById(erro.id):null;
+    if(campo){
+      campo.classList.add('erro');
+      campo.setAttribute('aria-invalid','true');
+      const msg=document.createElement('span');
+      msg.className='erro-inline';msg.textContent=erro.msg;
+      const destino=campo.closest('.form-group')||campo.parentNode;
+      if(destino)destino.appendChild(msg);
+      if(!primeiro)primeiro=campo;
+    }
+  });
+  if(form){
+    const resumo=document.createElement('div');
+    resumo.className='resumo-erros visivel';resumo.setAttribute('role','alert');
+    resumo.innerHTML='<strong>Confira os campos abaixo:</strong><ul>'+erros.map(e=>'<li>'+msEscapeHtml(e.msg)+'</li>').join('')+'</ul>';
+    const titulo=form.querySelector('h3');
+    if(titulo)titulo.insertAdjacentElement('afterend',resumo);else form.prepend(resumo);
+    resumo.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  if(primeiro)setTimeout(()=>primeiro.focus(),150);
+  return false;
+}
+function msValor(id){const el=document.getElementById(id);return el?el.value:'';}
+function msNumero(id){const v=parseFloat(String(msValor(id)).replace(',','.'));return isNaN(v)?null:v;}
+function msDestacarItemCad(id){
+  setTimeout(function(){
+    const card=document.getElementById('cad_'+id);
+    if(card){card.scrollIntoView({behavior:'smooth',block:'center'});card.style.outline='3px solid var(--dourado)';setTimeout(()=>card.style.outline='',2500);}
+  },80);
+}
+function msConfirmarSalvo(tipoLabel,nome,id){
+  setStatus('✅ '+tipoLabel+' "'+nome+'" salvo neste aparelho'+(GH_TOKEN?' — sincronização pendente':'')+'.','#3d5c2a');
+  if(id)msDestacarItemCad(id);
+}
+function msTratarDuplicado(tipo,nome,idAtual){
+  const norm=n=>String(n||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const existente=(dados[tipo]||[]).find(i=>norm(i.nome)===norm(nome)&&i.id!==idAtual);
+  if(!existente)return true;
+  const continuar=confirm('⚠️ Já existe "'+existente.nome+'" cadastrado.\n\nOK = cadastrar outro item com o mesmo nome.\nCancelar = não duplicar e localizar o item existente.');
+  if(continuar)return true;
+  if(['produtos','ingredientes','embalagens','componentes'].includes(tipo)){
+    abaCad=tipo;
+    document.querySelectorAll('#pg-cadastros .inner-tab').forEach((b,idx)=>b.classList.toggle('active',['produtos','ingredientes','embalagens','componentes'][idx]===tipo));
+    fecharFormCad();renderListaCad();msDestacarItemCad(existente.id);
+  }else if(tipo==='clientes'){
+    fecharFormVenda();renderClientes();
+  }
+  return false;
+}
 function validarEmail(email){return !email||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);}
 function validarCpfCnpj(doc){
   const d=doc.replace(/\D/g,'');
@@ -1849,29 +2035,52 @@ function checarDuplicado(tipo,nome,idAtual){
 function ordenarAlfa(tipo){dados[tipo].sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));}
 
 function salvarProduto(){
-  const nome=document.getElementById('pNome').value.trim();
-  if(!nome){alert('Informe o nome do produto!');return;}
-  if(checarDuplicado('produtos',nome,null)){if(!confirm(`⚠️ Já existe um produto chamado "${nome}". Deseja cadastrar mesmo assim?`))return;}
-  dados.produtos.push({id:Date.now(),nome,categoria:document.getElementById('pCategoria').value,medida:medidaAtiva,peso:parseFloat(document.getElementById('pPeso').value)||null,pesoUn:document.getElementById('pPesoUn').value,qtd:parseInt(document.getElementById('pQtd').value)||null,qtdUn:document.getElementById('pQtdUn').value,tempo:document.getElementById('pTempo').value,desc:document.getElementById('pDesc').value,sg:document.getElementById('pSG').checked,sl:document.getElementById('pSL').checked,veg:document.getElementById('pVeg').checked,sd:document.getElementById('pSD').checked,estoque:parseInt(document.getElementById('pEstoque').value)||0,estoqueMin:parseInt(document.getElementById('pMinimo').value)||0,dataCadastro:new Date().toISOString().split('T')[0]});
-  ['pNome','pPeso','pQtd','pTempo','pDesc','pEstoque','pMinimo'].forEach(id=>document.getElementById(id).value='');document.getElementById('pCategoria').value='';['pSG','pSL','pVeg','pSD'].forEach(id=>document.getElementById(id).checked=false);
-  ['pNome','pPeso','pQtd','pTempo','pDesc'].forEach(id=>document.getElementById(id).value='');document.getElementById('pCategoria').value='';['pSG','pSL','pVeg','pSD'].forEach(id=>document.getElementById(id).checked=false);
+  const nome=msValor('pNome').trim();
+  const erros=[];
+  if(!nome)erros.push({id:'pNome',msg:'Informe o nome do produto.'});
+  if((medidaAtiva==='peso'||medidaAtiva==='ambos')&&!(msNumero('pPeso')>0))erros.push({id:'pPeso',msg:'Informe um peso maior que zero.'});
+  if((medidaAtiva==='unidade'||medidaAtiva==='ambos')&&!(msNumero('pQtd')>0))erros.push({id:'pQtd',msg:'Informe uma quantidade maior que zero.'});
+  if(erros.length){msMostrarErros('formProduto',erros);return;}
+  msLimparErros('formProduto');
+  if(!msTratarDuplicado('produtos',nome,null))return;
+  const novo={id:Date.now(),nome,categoria:msValor('pCategoria'),medida:medidaAtiva,peso:msNumero('pPeso'),pesoUn:msValor('pPesoUn'),qtd:parseInt(msValor('pQtd'))||null,qtdUn:msValor('pQtdUn'),tempo:msValor('pTempo'),desc:msValor('pDesc'),sg:document.getElementById('pSG').checked,sl:document.getElementById('pSL').checked,veg:document.getElementById('pVeg').checked,sd:document.getElementById('pSD').checked,estoque:parseInt(msValor('pEstoque'))||0,estoqueMin:parseInt(msValor('pMinimo'))||0,dataCadastro:new Date().toISOString().split('T')[0]};
+  dados.produtos.push(novo);
+  ordenarAlfa('produtos');
+  abaCad='produtos';
+  document.querySelectorAll('#pg-cadastros .inner-tab').forEach((b,idx)=>b.classList.toggle('active',idx===0));
+  fecharFormCad();renderListaCad();atualizarSelProduto();mostrarLembreteSalvar();
+  ['pNome','pPeso','pQtd','pTempo','pDesc','pEstoque','pMinimo'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('pCategoria').value='';['pSG','pSL','pVeg','pSD'].forEach(id=>document.getElementById(id).checked=false);
+  msConfirmarSalvo('Produto',nome,novo.id);
 }
 function salvarIngrediente(){
-  const nome=document.getElementById('iNome').value.trim();
-  if(!nome){alert('Informe o nome do ingrediente!');return;}
-  if(checarDuplicado('ingredientes',nome,null)){if(!confirm(`⚠️ Já existe um ingrediente chamado "${nome}". Deseja cadastrar mesmo assim?`))return;}
-  dados.ingredientes.push({id:Date.now(),nome,unidade:document.getElementById('iUnidade').value||'kg',estoque:parseFloat(document.getElementById('iEstoque').value)||0,custo:parseFloat(document.getElementById('iCusto').value)||0,minimo:parseFloat(document.getElementById('iMinimo').value)||0,fornecedor:document.getElementById('iFornecedor').value,sg:document.getElementById('iSG').checked,sl:document.getElementById('iSL').checked,veg:document.getElementById('iVeg').checked,dataCadastro:new Date().toISOString().split('T')[0],dataAtualizacao:null});
-  ordenarAlfa('ingredientes');fecharFormCad();renderListaCad();mostrarLembreteSalvar();agendarAutoSave();agendarSalvarGitHub();
-  ['iNome','iEstoque','iCusto','iMinimo','iFornecedor'].forEach(id=>document.getElementById(id).value='');document.getElementById('iUnidade').value='kg';['iSG','iSL','iVeg'].forEach(id=>document.getElementById(id).checked=false);
+  const nome=msValor('iNome').trim();const erros=[];
+  if(!nome)erros.push({id:'iNome',msg:'Informe o nome do ingrediente.'});
+  if(!msValor('iUnidade'))erros.push({id:'iUnidade',msg:'Selecione a unidade do ingrediente.'});
+  if(msValor('iCusto')===''||msNumero('iCusto')===null||msNumero('iCusto')<0)erros.push({id:'iCusto',msg:'Informe o custo por unidade (zero somente se for intencional).'});
+  if(erros.length){msMostrarErros('formIngrediente',erros);return;}
+  msLimparErros('formIngrediente');
+  if(!msTratarDuplicado('ingredientes',nome,null))return;
+  const novo={id:Date.now(),nome,unidade:msValor('iUnidade'),estoque:msNumero('iEstoque')||0,custo:msNumero('iCusto')||0,minimo:msNumero('iMinimo')||0,fornecedor:msValor('iFornecedor'),sg:document.getElementById('iSG').checked,sl:document.getElementById('iSL').checked,veg:document.getElementById('iVeg').checked,dataCadastro:new Date().toISOString().split('T')[0],dataAtualizacao:null};
+  dados.ingredientes.push(novo);
+  ordenarAlfa('ingredientes');fecharFormCad();renderListaCad();mostrarLembreteSalvar();
+  ['iNome','iEstoque','iCusto','iMinimo','iFornecedor'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('iUnidade').value='kg';['iSG','iSL','iVeg'].forEach(id=>document.getElementById(id).checked=false);
+  msConfirmarSalvo('Ingrediente',nome,novo.id);
 }
 function salvarEmbalagem(){
-  const nome=document.getElementById('embNomeTexto').value.trim();
-  if(!nome){alert('Informe o nome da embalagem!');return;}
-  if(checarDuplicado('embalagens',nome,null)){if(!confirm(`⚠️ Já existe uma embalagem chamada "${nome}". Deseja cadastrar mesmo assim?`))return;}
-  const tipo=document.getElementById('embTipo').value;
-  dados.embalagens.push({id:Date.now(),nome,tipo,unidade:document.getElementById('embUnidade').value,custo:parseFloat(document.getElementById('embCusto').value)||0,estoque:parseFloat(document.getElementById('embEstoque').value)||0,minimo:parseFloat(document.getElementById('embMinimo').value)||0,fornecedor:document.getElementById('embFornecedor').value,dataCadastro:new Date().toISOString().split('T')[0],dataAtualizacao:null});
-  ordenarAlfa('embalagens');fecharFormCad();renderListaCad();mostrarLembreteSalvar();agendarAutoSave();agendarSalvarGitHub();
-  ['embNomeTexto','embCusto','embEstoque','embMinimo','embFornecedor'].forEach(id=>document.getElementById(id).value='');document.getElementById('embTipo').value='';
+  const nome=msValor('embNomeTexto').trim();const erros=[];
+  if(!nome)erros.push({id:'embNomeTexto',msg:'Informe o nome da embalagem.'});
+  if(msValor('embCusto')===''||msNumero('embCusto')===null||msNumero('embCusto')<0)erros.push({id:'embCusto',msg:'Informe o custo por unidade (zero somente se for intencional).'});
+  if(erros.length){msMostrarErros('formEmbalagem',erros);return;}
+  msLimparErros('formEmbalagem');
+  if(!msTratarDuplicado('embalagens',nome,null))return;
+  const novo={id:Date.now(),nome,tipo:msValor('embTipo'),unidade:msValor('embUnidade'),custo:msNumero('embCusto')||0,estoque:msNumero('embEstoque')||0,minimo:msNumero('embMinimo')||0,fornecedor:msValor('embFornecedor'),dataCadastro:new Date().toISOString().split('T')[0],dataAtualizacao:null};
+  dados.embalagens.push(novo);
+  ordenarAlfa('embalagens');fecharFormCad();renderListaCad();mostrarLembreteSalvar();
+  ['embNomeTexto','embCusto','embEstoque','embMinimo','embFornecedor'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('embTipo').value='';
+  msConfirmarSalvo('Embalagem',nome,novo.id);
 }
 function excluirCad(tipo,id){if(!confirm('Excluir?'))return;dados[tipo]=dados[tipo].filter(i=>i.id!==id);renderListaCad();mostrarLembreteSalvar();agendarAutoSave();agendarSalvarGitHub();}
 
@@ -1885,47 +2094,65 @@ function renderCompIngLista(){
   const el=document.getElementById('compIngLista');if(!el)return;
   if(!compIngs.length){el.innerHTML='<div class="ing-vazio">Adicione ingredientes.<\/div>';return;}
   el.innerHTML=compIngs.map(r=>{
-    const f=dados.ingredientes.find(i=>i.id==r.ingId);const c=f?f.custo*(r.qtd||0):0;
-    return`<div class="ing-row"><select onchange="setCompIng(${r.id},'ingId',this.value)"><option value="">Selecione...<\/option>${dados.ingredientes.map(i=>`<option value="${i.id}" ${r.ingId==i.id?'selected':''}>${i.nome}<\/option>`).join('')}<\/select><input type="number" placeholder="Qtd" step="0.001" min="0" value="${r.qtd||''}" onchange="setCompIng(${r.id},'qtd',this.value)"><span class="ing-unidade">${f?f.unidade:''}<\/span><span class="ing-custo">${f&&r.qtd?fmt(c):'—'}<\/span><button class="btn-rem" onclick="remCompIng(${r.id})">✕<\/button><\/div>`;
+    const f=dados.ingredientes.find(i=>i.id==r.ingId);const c=f?f.custo*(r.qtd||0):0;const rendUnAtual=document.getElementById('compRendimentoUn')?.value||'g';const convertido=f?msConverterQuantidade(r.qtd||0,f.unidade,rendUnAtual):null;const convTxt=f&&r.qtd&&convertido!==null&&msNormalizarUnidade(f.unidade)!==msNormalizarUnidade(rendUnAtual)?` <small>(${r.qtd} ${f.unidade} = ${Number(convertido.toFixed(3))} ${rendUnAtual})</small>`:'';
+    return`<div class="ing-row"><select onchange="setCompIng(${r.id},'ingId',this.value)"><option value="">Selecione...<\/option>${dados.ingredientes.map(i=>`<option value="${i.id}" ${r.ingId==i.id?'selected':''}>${i.nome}<\/option>`).join('')}<\/select><input type="number" placeholder="Qtd" step="0.001" min="0" value="${r.qtd||''}" onchange="setCompIng(${r.id},'qtd',this.value)"><span class="ing-unidade">${f?f.unidade:''}${convTxt}<\/span><span class="ing-custo">${f&&r.qtd?fmt(c):'—'}<\/span><button class="btn-rem" onclick="remCompIng(${r.id})">✕<\/button><\/div>`;
   }).join('');
 }
 function setCompIng(id,campo,val){const r=compIngs.find(r=>r.id==id);if(!r)return;r[campo]=campo==='ingId'?parseInt(val)||val:parseFloat(val)||0;renderCompIngLista();calcularComp();}
 function remCompIng(id){compIngs=compIngs.filter(r=>r.id!=id);renderCompIngLista();calcularComp();}
+function msItensComponenteConvertidos(){
+  return compIngs.map(function(r){
+    const ing=dados.ingredientes.find(i=>i.id==r.ingId);
+    return {qtd:r.qtd||0,unidade:ing?ing.unidade:'',ingrediente:ing};
+  });
+}
 function calcularComp(){
   const total=compIngs.reduce((s,r)=>{const i=dados.ingredientes.find(i=>i.id==r.ingId);return s+(i?i.custo*(r.qtd||0):0);},0);
-  const somaQtd=compIngs.reduce((s,r)=>s+(r.qtd||0),0);
   const elRend=document.getElementById('compRendimento');
+  const rendUn=document.getElementById('compRendimentoUn')?.value||'g';
+  const soma=msSomaConvertida(msItensComponenteConvertidos(),rendUn);
+  const aviso=document.getElementById('compConversaoAviso');
+  if(aviso){
+    aviso.textContent=!soma.ok?' Há ingrediente em unidade incompatível com '+rendUn+'; informe o rendimento manualmente.':'';
+  }
   if(elRend&&!compRendimentoEditado){
-    elRend.value=somaQtd>0?somaQtd.toFixed(3):'';
+    elRend.value=soma.ok&&soma.total>0?Number(soma.total.toFixed(3)):'';
     elRend.style.color='var(--texto-ter)';
-    elRend.title='Calculado automaticamente como soma das quantidades';
+    elRend.title='Calculado automaticamente com conversão de unidades para '+rendUn;
   } else if(elRend){
     elRend.style.color='var(--dourado)';
-    elRend.title='Valor manual — clique em "↩ Usar automático" para recalcular';
+    elRend.title='Valor manual — clique em "↩ Usar automático" para recalcular com conversão';
   }
-  const rend=parseFloat(elRend?.value)||somaQtd||1;
+  const rend=parseFloat(elRend?.value)||0;
   const unit=rend>0?total/rend:0;
   const ct=document.getElementById('compCustoTotal');const cu=document.getElementById('compCustoUnit');
-  const rendUn=document.getElementById('compRendimentoUn')?.value||'g';
-  if(ct)ct.textContent=fmt(total);if(cu)cu.textContent=`${fmt(unit)}/${rendUn}`;
+  if(ct)ct.textContent=fmt(total);
+  if(cu)cu.textContent=rend>0?`${fmt(unit)}/${rendUn}`:'Informe o rendimento';
 }
 function salvarComponente(){
-  const nome=document.getElementById('compNome').value.trim();if(!nome){alert('Informe o nome!');return;}
-  if(checarDuplicado('componentes',nome,null)){if(!confirm(`⚠️ Já existe um componente chamado "${nome}". Deseja cadastrar mesmo assim?`))return;}
-  const rend=parseFloat(document.getElementById('compRendimento').value)||1;
-  const rendUn=document.getElementById('compRendimentoUn').value;
+  const nome=msValor('compNome').trim();
+  const rend=msNumero('compRendimento');
+  const rendUn=msValor('compRendimentoUn');
+  const erros=[];
+  if(!nome)erros.push({id:'compNome',msg:'Informe o nome do componente.'});
+  const itensValidos=compIngs.filter(r=>r.ingId&&Number(r.qtd)>0);
+  if(!itensValidos.length)erros.push({id:'compIngLista',msg:'Adicione ao menos um ingrediente com quantidade maior que zero.'});
+  if(compIngs.some(r=>!r.ingId||!(Number(r.qtd)>0)))erros.push({id:'compIngLista',msg:'Complete ou remova linhas de ingrediente sem seleção/quantidade.'});
+  if(!(rend>0))erros.push({id:'compRendimento',msg:'Informe um rendimento maior que zero.'});
+  const soma=msSomaConvertida(msItensComponenteConvertidos(),rendUn);
+  if(!compRendimentoEditado&&!soma.ok)erros.push({id:'compRendimento',msg:'Não foi possível converter todos os ingredientes para '+rendUn+'; informe o rendimento manualmente.'});
+  if(erros.length){msMostrarErros('formComponente',erros);return;}
+  msLimparErros('formComponente');
+  if(!msTratarDuplicado('componentes',nome,null))return;
   const total=compIngs.reduce((s,r)=>{const i=dados.ingredientes.find(i=>i.id==r.ingId);return s+(i?i.custo*(r.qtd||0):0);},0);
-  const custoUnit=rend>0?total/rend:0;
-  dados.componentes.push({
-    id:Date.now(),nome,categoria:document.getElementById('compCategoria').value,
-    rendimento:rend,rendimentoUn:rendUn,custoUnit,custoTotal:total,
-    ings:JSON.parse(JSON.stringify(compIngs)).map(r=>({...r,id:Number(r.id),ingId:Number(r.ingId)})),
-    obs:document.getElementById('compObs').value,
-    dataCadastro:new Date().toISOString().split('T')[0]
-  });
-  ordenarAlfa('componentes');fecharFormCad();renderListaCad();mostrarLembreteSalvar();agendarAutoSave();agendarSalvarGitHub();
-  compIngs=[];['compNome','compRendimento','compObs'].forEach(id=>document.getElementById(id).value='');
+  const custoUnit=total/rend;
+  const novo={id:Date.now(),nome,categoria:msValor('compCategoria'),rendimento:rend,rendimentoUn:rendUn,custoUnit,custoTotal:total,ings:JSON.parse(JSON.stringify(compIngs)).map(r=>({...r,id:Number(r.id),ingId:Number(r.ingId)})),obs:msValor('compObs'),dataCadastro:new Date().toISOString().split('T')[0]};
+  dados.componentes.push(novo);
+  ordenarAlfa('componentes');fecharFormCad();renderListaCad();mostrarLembreteSalvar();
+  compIngs=[];compRendimentoEditado=false;
+  ['compNome','compRendimento','compObs'].forEach(id=>document.getElementById(id).value='');
   document.getElementById('compCategoria').value='';
+  msConfirmarSalvo('Componente',nome,novo.id);
 }
 
 function editarCad(tipo,id){
@@ -2054,6 +2281,20 @@ function setEditMedida(tipo){
 function confirmarEdicao(){
   const item=dados[editarTipo].find(i=>i.id===editarId);if(!item){fecharModalEditar();return;}
   const g=id=>{const el=document.getElementById(id);return el?el.value:null;};
+  const nomeEditado=(g('edit_nome')||'').trim();
+  if(['produtos','ingredientes','embalagens','clientes'].includes(editarTipo)){
+    if(!nomeEditado){alert('Informe o nome antes de salvar.');document.getElementById('edit_nome')?.focus();return;}
+    if(!msTratarDuplicado(editarTipo,nomeEditado,editarId))return;
+  }
+  if(editarTipo==='clientes'&&!msValidarTelefone(g('edit_tel')||'')){
+    alert('Informe um WhatsApp/telefone completo com DDD (10 ou 11 dígitos).');
+    document.getElementById('edit_tel')?.focus();return;
+  }
+  if(editarTipo==='encomendas'){
+    const itensCheck=_editItens.map((it,idx)=>{const qtdEl=document.getElementById('eit_qtd_'+idx);return{prodId:it.prodId||it.nome,qtd:qtdEl?parseFloat(qtdEl.value)||0:it.qtd,preco:it.preco};});
+    const errosItens=msValidarItensEncomenda(itensCheck);
+    if(errosItens.length){alert('Confira os itens da encomenda:\n\n'+errosItens.join('\n'));return;}
+  }
   const hoje2=new Date().toISOString().split('T')[0];
   if(editarTipo==='produtos'){
     item.nome=g('edit_nome')||item.nome;
@@ -2145,27 +2386,35 @@ function editarComponente(id){
   document.getElementById('compRendimento').value=c.rendimento||1;
   document.getElementById('compRendimentoUn').value=c.rendimentoUn||'g';
   // Detectar se rendimento foi editado manualmente (diferente da soma das qtds)
-  const somaQtd=compIngs.reduce((s,r)=>s+(r.qtd||0),0);
-  compRendimentoEditado=Math.abs((c.rendimento||0)-somaQtd)>0.001;
+  const somaConvertida=msSomaConvertida(msItensComponenteConvertidos(),c.rendimentoUn||'g');
+  compRendimentoEditado=!somaConvertida.ok||Math.abs((c.rendimento||0)-somaConvertida.total)>0.001;
   document.getElementById('compObs').value=c.obs||'';
   renderCompIngLista();calcularComp();
   // Ao salvar, substituir o existente
   const btnSalvar=document.querySelector('#formComponente .btn-salvar');
   btnSalvar.onclick=()=>{
-    const nome=document.getElementById('compNome').value.trim();if(!nome){alert('Informe o nome!');return;}
-    const rend=parseFloat(document.getElementById('compRendimento').value)||1;
+    const nome=msValor('compNome').trim();
+    const rend=msNumero('compRendimento');
+    const erros=[];
+    if(!nome)erros.push({id:'compNome',msg:'Informe o nome do componente.'});
+    if(!compIngs.length||compIngs.some(r=>!r.ingId||!(Number(r.qtd)>0)))erros.push({id:'compIngLista',msg:'Complete ou remova linhas de ingrediente sem seleção/quantidade.'});
+    if(!(rend>0))erros.push({id:'compRendimento',msg:'Informe um rendimento maior que zero.'});
+    if(erros.length){msMostrarErros('formComponente',erros);return;}
+    msLimparErros('formComponente');
+    if(!msTratarDuplicado('componentes',nome,id))return;
     const rendUn=document.getElementById('compRendimentoUn').value;
     const total=compIngs.reduce((s,r)=>{const i=dados.ingredientes.find(i=>i.id==r.ingId);return s+(i?i.custo*(r.qtd||0):0);},0);
     const custoUnit=rend>0?total/rend:0;
     const idx=dados.componentes.findIndex(x=>x.id===id);
     if(idx!==-1){dados.componentes[idx]={...dados.componentes[idx],nome,categoria:document.getElementById('compCategoria').value,rendimento:rend,rendimentoUn:rendUn,custoUnit,custoTotal:total,ings:JSON.parse(JSON.stringify(compIngs)).map(r=>({...r,id:Number(r.id),ingId:Number(r.ingId)})),obs:document.getElementById('compObs').value,dataAtualizacao:new Date().toISOString().split('T')[0]};}
-    ordenarAlfa('componentes');fecharFormCad();renderListaCad();mostrarLembreteSalvar();agendarAutoSave();agendarSalvarGitHub();
+    ordenarAlfa('componentes');fecharFormCad();renderListaCad();mostrarLembreteSalvar();
     document.querySelector('#formComponente .btn-salvar').onclick=salvarComponente;
+    msConfirmarSalvo('Componente',nome,id);
   };
 }
 
 // ===== PRECIFICAÇÃO =====
-let ingsPrec=[],compsPrec=[],embsPrec=[],excAberta=false;
+let ingsPrec=[],compsPrec=[],embsPrec=[],excAberta=false,precoFinalEditadoManual=false,precModeloMigrado=false;
 
 function atualizarSelProduto(){const sel=document.getElementById('selProduto');const cur=sel.value;sel.innerHTML='<option value="">Selecione o produto...<\/option>';[...dados.produtos].sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR')).forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.nome;if(p.id==cur)o.selected=true;sel.appendChild(o);});}
 function trocarProduto(){
@@ -2182,46 +2431,42 @@ function confirmarTroca(){
   document.getElementById('trocarHint').style.display='none';
   // Limpar apenas o preço final para recalcular com o novo produto
   document.getElementById('precoFinal').value='';
+  precoFinalEditadoManual=false;
   calcular();
 }
 function cancelarTroca(){
   document.getElementById('selProduto').setAttribute('onchange','onProdutoChange()');
   document.getElementById('trocarHint').style.display='none';
 }
-function onProdutoChange(){ingsPrec=[];compsPrec=[];embsPrec=[];renderListasPrec();['iPerda','iMaoObra','iOperacional','iMargem'].forEach(id=>document.getElementById(id).value='');excAberta=false;document.getElementById('excecaoPainel').classList.remove('visivel');document.getElementById('excecaoToggle').classList.remove('aberto','excecao-ativa');document.getElementById('precoFinal').value='';document.getElementById('rendimento').value='';document.getElementById('qtdEmbalada').value='1';calcular();}
+function onProdutoChange(){ingsPrec=[];compsPrec=[];embsPrec=[];renderListasPrec();['iPerda','iMaoObra','iOperacional','iMargem'].forEach(id=>document.getElementById(id).value='');excAberta=false;document.getElementById('excecaoPainel').classList.remove('visivel');document.getElementById('excecaoToggle').classList.remove('aberto','excecao-ativa');document.getElementById('precoFinal').value='';precoFinalEditadoManual=false;precModeloMigrado=false;var avisoModelo=document.getElementById('modeloRendimentoAviso');if(avisoModelo){avisoModelo.textContent='';avisoModelo.className='aviso-preco';}document.getElementById('rendimento').value='';document.getElementById('qtdEmbalada').value='1';calcular();}
 function temExcecao(){return['iPerda','iMaoObra','iOperacional','iMargem'].some(id=>{const v=document.getElementById(id).value;return v!==''&&!isNaN(parseFloat(v));});}
 function verificarExcecao(){document.getElementById('excecaoToggle').classList.toggle('excecao-ativa',temExcecao());}
 function toggleExcecao(){excAberta=!excAberta;document.getElementById('excecaoPainel').classList.toggle('visivel',excAberta);document.getElementById('excecaoToggle').classList.toggle('aberto',excAberta);}
 function addItemPrec(tipo){const id=Date.now();if(tipo==='ing')ingsPrec.push({id,ingId:'',qtd:0});else if(tipo==='comp')compsPrec.push({id,compId:'',qtd:1});else embsPrec.push({id,ingId:'',qtd:1});renderListasPrec();calcular();}
 function renderListasPrec(){
-  const rend=parseFloat(document.getElementById('rendimento')?.value)||1;
-  const qtdEmb=parseFloat(document.getElementById('qtdEmbalada')?.value)||1;
-  const fatorEmb=rend/qtdEmb;
-  // Ingredientes
+  // Modelo único: todas as quantidades abaixo são totais da receita inteira.
   const elI=document.getElementById('ingLista');
-  if(!ingsPrec.length){elI.innerHTML='<div class="ing-vazio">Adicione ingredientes.<\/div>';}
+  if(!ingsPrec.length){elI.innerHTML='<div class="ing-vazio">Adicione ingredientes (quantidade total da receita).</div>';}
   else{elI.innerHTML=ingsPrec.map(r=>{
     const f=dados.ingredientes.find(i=>i.id==r.ingId);const c=f?f.custo*(r.qtd||0):0;
-    return`<div class="ing-row"><select onchange="setPF('ing',${r.id},'ingId',this.value)"><option value="">Selecione...<\/option>${dados.ingredientes.map(i=>`<option value="${i.id}" ${r.ingId==i.id?'selected':''}>${i.nome}<\/option>`).join('')}<\/select><input type="number" placeholder="Qtd" step="0.001" min="0" value="${r.qtd||''}" onchange="setPF('ing',${r.id},'qtd',this.value)"><span class="ing-unidade">${f?f.unidade:''}<\/span><span class="ing-custo">${f&&r.qtd?fmt(c):'—'}<\/span><button class="btn-rem" onclick="remIP('ing',${r.id})">✕<\/button><\/div>`;
+    return`<div class="ing-row"><select onchange="setPF('ing',${r.id},'ingId',this.value)"><option value="">Selecione...</option>${dados.ingredientes.map(i=>`<option value="${i.id}" ${r.ingId==i.id?'selected':''}>${msEscapeHtml(i.nome)}</option>`).join('')}</select><input type="number" title="Quantidade total na receita" placeholder="Qtd total" step="0.001" min="0" value="${r.qtd||''}" onchange="setPF('ing',${r.id},'qtd',this.value)"><span class="ing-unidade">${f?f.unidade:''}</span><span class="ing-custo">${f&&r.qtd?fmt(c):'—'}</span><button class="btn-rem" onclick="remIP('ing',${r.id})">✕</button></div>`;
   }).join('');}
-  // Componentes
   const elC=document.getElementById('compLista');
   if(elC){
-    if(!compsPrec.length){elC.innerHTML='<div class="ing-vazio">Adicione componentes.<\/div>';}
+    if(!compsPrec.length){elC.innerHTML='<div class="ing-vazio">Adicione componentes (quantidade total da receita).</div>';}
     else{elC.innerHTML=compsPrec.map(r=>{
       const c=dados.componentes.find(c=>c.id==r.compId);
-      const custo=c?c.custoUnit*(r.qtd||0)*rend:0;
-      return`<div class="ing-row"><select onchange="setCompPrec(${r.id},'compId',this.value)"><option value="">Selecione...<\/option>${dados.componentes.map(c=>`<option value="${c.id}" ${r.compId==c.id?'selected':''}>${c.nome}<\/option>`).join('')}<\/select><input type="number" placeholder="Qtd" step="0.001" min="0" value="${r.qtd||''}" onchange="setCompPrec(${r.id},'qtd',this.value)"><span class="ing-unidade">${c?c.rendimentoUn:''}<\/span><span class="ing-custo">${c&&r.qtd?fmt(custo):'—'}<\/span><button class="btn-rem" onclick="remCompPrec(${r.id})">✕<\/button><\/div>`;
+      const custo=c?c.custoUnit*(r.qtd||0):0;
+      return`<div class="ing-row"><select onchange="setCompPrec(${r.id},'compId',this.value)"><option value="">Selecione...</option>${dados.componentes.map(c=>`<option value="${c.id}" ${r.compId==c.id?'selected':''}>${msEscapeHtml(c.nome)}</option>`).join('')}</select><input type="number" title="Quantidade total na receita" placeholder="Qtd total" step="0.001" min="0" value="${r.qtd||''}" onchange="setCompPrec(${r.id},'qtd',this.value)"><span class="ing-unidade">${c?c.rendimentoUn:''}</span><span class="ing-custo">${c&&r.qtd?fmt(custo):'—'}</span><button class="btn-rem" onclick="remCompPrec(${r.id})">✕</button></div>`;
     }).join('');}
   }
-  // Embalagens
   const elE=document.getElementById('embLista');
-  if(!embsPrec.length){elE.innerHTML='<div class="ing-vazio">Adicione embalagem.<\/div>';}
+  if(!embsPrec.length){elE.innerHTML='<div class="ing-vazio">Adicione embalagem (quantidade total da receita).</div>';}
   else{
     elE.innerHTML=embsPrec.map(r=>{
       const f=dados.embalagens.find(i=>i.id==r.ingId);
-      const c=f?f.custo*(r.qtd||0)*fatorEmb:0;
-      return`<div class="ing-row"><select onchange="setPF('emb',${r.id},'ingId',this.value)"><option value="">Selecione...<\/option>${dados.embalagens.map(i=>`<option value="${i.id}" ${r.ingId==i.id?'selected':''}>${i.nome}<\/option>`).join('')}<\/select><input type="number" placeholder="Qtd" step="0.001" min="0" value="${r.qtd||''}" onchange="setPF('emb',${r.id},'qtd',this.value)"><span class="ing-unidade">${f?f.unidade:''}<\/span><span class="ing-custo">${f&&r.qtd?fmt(c):'—'}<\/span><button class="btn-rem" onclick="remIP('emb',${r.id})">✕<\/button><\/div>`;
+      const c=f?f.custo*(r.qtd||0):0;
+      return`<div class="ing-row"><select onchange="setPF('emb',${r.id},'ingId',this.value)"><option value="">Selecione...</option>${dados.embalagens.map(i=>`<option value="${i.id}" ${r.ingId==i.id?'selected':''}>${msEscapeHtml(i.nome)}</option>`).join('')}</select><input type="number" title="Quantidade total na receita" placeholder="Qtd total" step="0.001" min="0" value="${r.qtd||''}" onchange="setPF('emb',${r.id},'qtd',this.value)"><span class="ing-unidade">${f?f.unidade:''}</span><span class="ing-custo">${f&&r.qtd?fmt(c):'—'}</span><button class="btn-rem" onclick="remIP('emb',${r.id})">✕</button></div>`;
     }).join('');
   }
 }
@@ -2235,94 +2480,142 @@ function remIP(tipo,id){if(tipo==='ing')ingsPrec=ingsPrec.filter(r=>r.id!=id);el
 function setCompPrec(id,campo,val){const r=compsPrec.find(r=>r.id==id);if(!r)return;r[campo]=campo==='compId'?parseInt(val)||val:parseFloat(val)||0;renderListasPrec();calcular();}
 function remCompPrec(id){compsPrec=compsPrec.filter(r=>r.id!=id);renderListasPrec();calcular();}
 
-function calcular(){
-  const rend=parseFloat(document.getElementById('rendimento').value)||1;
-  const rendUn=document.getElementById('rendimentoUn').value;
-  const qtdEmb=parseFloat(document.getElementById('qtdEmbalada').value)||1;
-  const fatorEmb=rend/qtdEmb;
+
+function msCustosReceitaAtual(){
+  const rend=parseFloat(document.getElementById('rendimento')?.value)||1;
+  const qtdEmb=parseFloat(document.getElementById('qtdEmbalada')?.value)||1;
   const cI=ingsPrec.reduce((s,r)=>{const i=dados.ingredientes.find(i=>i.id==r.ingId);return s+(i?i.custo*(r.qtd||0):0);},0);
-  const cC=compsPrec.reduce((s,r)=>{const c=dados.componentes.find(c=>c.id==r.compId);return s+(c?c.custoUnit*(r.qtd||0)*rend:0);},0);
-  const cE=embsPrec.reduce((s,r)=>{const i=dados.embalagens.find(i=>i.id==r.ingId);return s+(i?i.custo*(r.qtd||0)*fatorEmb:0);},0);
-  const mp=cI+cC+cE;
-  const pP=getPerc('iPerda','gPerda');const dP=1-(pP/100);const cR=dP>0?mp/dP:mp;
-  const pM=getPerc('iMaoObra','gMaoObra');const pO=getPerc('iOperacional','gOperacional');
-  const vM=cR*(pM/100);const vO=cR*(pO/100);const cT=cR+vM+vO;
-  const cUnit=cT/rend;
-  const pMg=getPerc('iMargem','gMargem');const dMg=1-(pMg/100);const prUnit=dMg>0?cUnit/dMg:cUnit;
-  const lucroUnit=prUnit-cUnit;
-  document.getElementById('rIng').textContent=fmt(cI);
-  document.getElementById('rComp').textContent=fmt(cC);
-  document.getElementById('rEmb').textContent=fmt(cE);
-  // Totais de ingredientes + componentes e preço por grama
-  const totalQtdIng=ingsPrec.reduce((s,r)=>s+(r.qtd||0),0);
-  const totalQtdComp=compsPrec.reduce((s,r)=>s+(r.qtd||0),0);
-  const totalQtd=totalQtdIng+totalQtdComp;
-  const cICcomPerda=dP>0?(cI+cC)/dP:(cI+cC);
-  const precoPorGrama=totalQtd>0?cICcomPerda/totalQtd:0;
+  const cC=compsPrec.reduce((s,r)=>{const c=dados.componentes.find(c=>c.id==r.compId);return s+(c?c.custoUnit*(r.qtd||0):0);},0);
+  const cE=embsPrec.reduce((s,r)=>{const i=dados.embalagens.find(i=>i.id==r.ingId);return s+(i?i.custo*(r.qtd||0):0);},0);
+  const calc=msCalcularPrecificacaoPure({
+    custoIngredientes:cI,custoComponentes:cC,custoEmbalagens:cE,
+    perda:getPerc('iPerda','gPerda'),maoObra:getPerc('iMaoObra','gMaoObra'),
+    operacional:getPerc('iOperacional','gOperacional'),margem:getPerc('iMargem','gMargem'),
+    rendimento:rend
+  });
+  return Object.assign(calc,{qtdEmbalada:qtdEmb,embalagensSugeridas:qtdEmb>0?Math.ceil(rend/qtdEmb):rend});
+}
+function msPesoVolumeReceita(){
+  let massa=0,volume=0,outros=0;
+  ingsPrec.forEach(function(r){
+    const ing=dados.ingredientes.find(i=>i.id==r.ingId);if(!ing)return;
+    const base=msQuantidadeBase(r.qtd||0,ing.unidade);if(!base){outros+=Number(r.qtd)||0;return;}
+    if(base.familia==='massa')massa+=base.valor;else if(base.familia==='volume')volume+=base.valor;else outros+=base.valor;
+  });
+  compsPrec.forEach(function(r){
+    const comp=dados.componentes.find(c=>c.id==r.compId);if(!comp)return;
+    const base=msQuantidadeBase(r.qtd||0,comp.rendimentoUn);if(!base){outros+=Number(r.qtd)||0;return;}
+    if(base.familia==='massa')massa+=base.valor;else if(base.familia==='volume')volume+=base.valor;else outros+=base.valor;
+  });
+  return {massa:massa,volume:volume,outros:outros};
+}
+function msAtualizarAvisoPrecoReal(calc){
+  const aviso=document.getElementById('precoRealAviso');
+  const preco=parseFloat(document.getElementById('precoFinal')?.value)||0;
+  if(!aviso)return;
+  if(!(preco>0)||!(calc.custoUnit>0)){aviso.className='aviso-preco';aviso.textContent='';return;}
+  const real=msMargemReal(preco,calc.custoUnit);
+  aviso.className='aviso-preco visivel '+(real.abaixoDoCusto?'abaixo-custo':'ok');
+  aviso.textContent=real.abaixoDoCusto
+    ?'⚠️ Preço abaixo do custo: custo/un '+fmt(calc.custoUnit)+', prejuízo de '+fmt(Math.abs(real.lucro))+'/un e margem real de '+real.margem.toFixed(1).replace('.',',')+'%.'
+    :'Margem real: '+real.margem.toFixed(1).replace('.',',')+'% · lucro/un: '+fmt(real.lucro)+'.';
+}
+function calcular(){
+  const calc=msCustosReceitaAtual();
+  const rend=calc.rendimento;
+  const rendUn=document.getElementById('rendimentoUn').value;
+  const qtdEmb=calc.qtdEmbalada;
+  document.getElementById('rIng').textContent=fmt(calc.custoIngredientes);
+  document.getElementById('rComp').textContent=fmt(calc.custoComponentes);
+  document.getElementById('rEmb').textContent=fmt(calc.custoEmbalagens);
+  const pv=msPesoVolumeReceita();
   const divTotais=document.getElementById('ingTotais');
   if(divTotais){
-    if(totalQtd>0){
+    if(pv.massa>0||pv.volume>0){
       divTotais.style.display='flex';
-      const temKg=ingsPrec.some(r=>{const i=dados.ingredientes.find(i=>i.id==r.ingId);return i&&i.unidade==='kg';});
-      const unQtd=temKg?'kg':'g';
-      document.getElementById('ingTotalQtd').textContent=`${totalQtd.toFixed(3)} ${unQtd}`;
-      document.getElementById('ingTotalCusto').textContent=fmt(cICcomPerda);
-      document.getElementById('ingPrecoPorGrama').textContent=`R$ ${precoPorGrama.toFixed(4)}/${unQtd}`;
-    } else {
+      const partes=[];
+      if(pv.massa>0)partes.push(Number(pv.massa.toFixed(3))+' g');
+      if(pv.volume>0)partes.push(Number(pv.volume.toFixed(3))+' ml');
+      document.getElementById('ingTotalQtd').textContent=partes.join(' + ');
+      document.getElementById('ingTotalCusto').textContent=fmt(calc.custoComPerda);
+      if(pv.massa>0&&pv.volume===0)document.getElementById('ingPrecoPorGrama').textContent='R$ '+(calc.custoComPerda/pv.massa).toFixed(4).replace('.',',')+'/g';
+      else if(pv.volume>0&&pv.massa===0)document.getElementById('ingPrecoPorGrama').textContent='R$ '+(calc.custoComPerda/pv.volume).toFixed(4).replace('.',',')+'/ml';
+      else document.getElementById('ingPrecoPorGrama').textContent='massa e volume separados';
+    }else{
       divTotais.style.display='none';
     }
   }
-  document.getElementById('rMP').textContent=fmt(mp);
-  document.getElementById('perdaFormula').textContent=mp>0?`${fmt(mp)} ÷ (1−${pP}%) = ${fmt(cR)}  →  perda: ${fmt(cR-mp)}`:'Adicione ingredientes.';
-  document.getElementById('rCustoReal').textContent=fmt(cR);
-  document.getElementById('rMaoLabel').textContent=`Mão de Obra (${pM}%)`;document.getElementById('rMao').textContent=fmt(vM);
-  document.getElementById('rOpLabel').textContent=`Operacional (${pO}%)`;document.getElementById('rOp').textContent=fmt(vO);
-  document.getElementById('rCustoTotal').textContent=fmt(cT);
-  document.getElementById('rRendLabel').textContent=`Rendimento: ${rend} ${rendUn}${qtdEmb>1?' · Embalagem: '+qtdEmb+' un/emb (fator ×'+fatorEmb.toFixed(3)+')':''}`;
-  document.getElementById('rCustoUnit').textContent=fmt(cUnit);
-  document.getElementById('margemFormula').textContent=cUnit>0?`${fmt(cUnit)} ÷ (1−${pMg}%) = ${fmt(prUnit)}  →  lucro/un: ${fmt(lucroUnit)}`:'—';
-  document.getElementById('rPreco').textContent=fmt(prUnit);
-  document.getElementById('rLucro').textContent=`Lucro estimado por unidade: ${fmt(lucroUnit)} (${pMg}% do preço de venda)`;
-  document.getElementById('precoSugeridoDisplay').textContent=fmt(prUnit);
-  if(!document.getElementById('precoFinal').value)document.getElementById('precoFinal').value=prUnit>0?prUnit.toFixed(2):'';
+  const hintEmb=document.getElementById('embQtdHint');
+  if(hintEmb)hintEmb.textContent='Total sugerido: '+calc.embalagensSugeridas+' embalagem(ns) para a receita.';
+  document.getElementById('rMP').textContent=fmt(calc.subtotal);
+  document.getElementById('perdaFormula').textContent=calc.subtotal>0?fmt(calc.subtotal)+' ÷ (1−'+calc.perda+'%) = '+fmt(calc.custoComPerda)+'  →  perda: '+fmt(calc.custoComPerda-calc.subtotal)+' (inclui embalagem)':'Adicione ingredientes.';
+  document.getElementById('rCustoReal').textContent=fmt(calc.custoComPerda);
+  document.getElementById('rMaoLabel').textContent='Mão de Obra ('+calc.maoObra+'%)';document.getElementById('rMao').textContent=fmt(calc.valorMaoObra);
+  document.getElementById('rOpLabel').textContent='Operacional ('+calc.operacional+'%)';document.getElementById('rOp').textContent=fmt(calc.valorOperacional);
+  document.getElementById('rCustoTotal').textContent=fmt(calc.custoTotal);
+  document.getElementById('rRendLabel').textContent='Rendimento: '+rend+' '+rendUn+' · quantidades da receita inteira'+(qtdEmb>1?' · '+qtdEmb+' un/embalagem':'');
+  document.getElementById('rCustoUnit').textContent=fmt(calc.custoUnit);
+  document.getElementById('margemFormula').textContent=calc.custoUnit>0?fmt(calc.custoUnit)+' ÷ (1−'+calc.margem+'%) = '+fmt(calc.precoSugerido)+'  →  lucro/un: '+fmt(calc.lucroUnit):'—';
+  document.getElementById('rPreco').textContent=fmt(calc.precoSugerido);
+  document.getElementById('precoSugeridoDisplay').textContent=fmt(calc.precoSugerido);
+  const precoFinal=document.getElementById('precoFinal');
+  if(!precoFinalEditadoManual){
+    precoFinal.value=calc.precoSugerido>0?calc.precoSugerido.toFixed(2):'';
+  }
+  const precoReal=parseFloat(precoFinal.value)||0;
+  if(precoReal>0&&calc.custoUnit>0){
+    const real=msMargemReal(precoReal,calc.custoUnit);
+    document.getElementById('rLucro').textContent='Lucro por unidade: '+fmt(real.lucro)+' · Margem real: '+real.margem.toFixed(1).replace('.',',')+'%';
+  }else{
+    document.getElementById('rLucro').textContent='Lucro estimado por unidade: '+fmt(calc.lucroUnit)+' ('+calc.margem+'% do preço de venda)';
+  }
+  msAtualizarAvisoPrecoReal(calc);
+  return calc;
 }
 function calcularLucroManual(){
-  const rend=parseFloat(document.getElementById('rendimento').value)||1;
-  const qtdEmb=parseFloat(document.getElementById('qtdEmbalada').value)||1;
-  const fatorEmb=rend/qtdEmb;
-  const cI=ingsPrec.reduce((s,r)=>{const i=dados.ingredientes.find(i=>i.id==r.ingId);return s+(i?i.custo*(r.qtd||0):0);},0);
-  const cC=compsPrec.reduce((s,r)=>{const c=dados.componentes.find(c=>c.id==r.compId);return s+(c?c.custoUnit*(r.qtd||0)*rend:0);},0);
-  const cE=embsPrec.reduce((s,r)=>{const i=dados.embalagens.find(i=>i.id==r.ingId);return s+(i?i.custo*(r.qtd||0)*fatorEmb:0);},0);
-  const mp=cI+cC+cE;const pP=getPerc('iPerda','gPerda');const cR=mp/(1-pP/100)||mp;
-  const pM=getPerc('iMaoObra','gMaoObra');const pO=getPerc('iOperacional','gOperacional');const cT=cR*(1+(pM+pO)/100);
-  const cUnit=cT/rend;
-  const p2=parseFloat(document.getElementById('precoFinal').value)||0;const l=p2-cUnit;const mr=p2>0?((l/p2)*100).toFixed(1):0;
-  document.getElementById('rLucro').textContent=`Lucro por unidade: ${fmt(l)} · Margem real: ${mr}%`;
+  const calc=msCustosReceitaAtual();
+  const preco=parseFloat(document.getElementById('precoFinal').value)||0;
+  const real=msMargemReal(preco,calc.custoUnit);
+  document.getElementById('rLucro').textContent='Lucro por unidade: '+fmt(real.lucro)+' · Margem real: '+real.margem.toFixed(1).replace('.',',')+'%';
+  msAtualizarAvisoPrecoReal(calc);
 }
 function salvarPrecificacao(){
-  const sel=document.getElementById('selProduto');if(!sel.value){alert('Selecione um produto!');return;}
-  const pr=parseFloat(document.getElementById('precoFinal').value)||0;if(!pr){alert('Informe o preço final!');return;}
+  const sel=document.getElementById('selProduto');
+  const calc=calcular();
+  const preco=parseFloat(document.getElementById('precoFinal').value)||0;
+  const erros=[];
+  if(!sel.value)erros.push({id:'selProduto',msg:'Selecione um produto.'});
+  if(!(parseFloat(document.getElementById('rendimento').value)>0))erros.push({id:'rendimento',msg:'Informe um rendimento maior que zero.'});
+  const listas=[['ingrediente',ingsPrec],['componente',compsPrec],['embalagem',embsPrec]];
+  const algumItem=listas.some(function(par){return par[1].some(r=>(r.ingId||r.compId)&&Number(r.qtd)>0);});
+  if(!algumItem)erros.push({id:'ingLista',msg:'Adicione ao menos um ingrediente, componente ou embalagem com quantidade total maior que zero.'});
+  listas.forEach(function(par){
+    if(par[1].some(r=>!(r.ingId||r.compId)||!(Number(r.qtd)>0)))erros.push({id:par[0]==='ingrediente'?'ingLista':par[0]==='componente'?'compLista':'embLista',msg:'Complete ou remova linhas de '+par[0]+' sem seleção/quantidade.'});
+  });
+  if(!(preco>0))erros.push({id:'precoFinal',msg:'Informe o preço real maior que zero.'});
+  if(erros.length){
+    // A precificação não tem um único form-panel; usa o painel da receita como resumo.
+    msMostrarErros('pg-precificacao',erros);
+    return;
+  }
+  msLimparErros('pg-precificacao');
+  const real=msMargemReal(preco,calc.custoUnit);
+  if(real.abaixoDoCusto){
+    const confirmar=confirm('⚠️ PREÇO ABAIXO DO CUSTO\n\nPreço real: '+fmt(preco)+'\nCusto por unidade: '+fmt(calc.custoUnit)+'\nPrejuízo por unidade: '+fmt(Math.abs(real.lucro))+'\nMargem real: '+real.margem.toFixed(1).replace('.',',')+'%\n\nSalvar mesmo assim?');
+    if(!confirmar){document.getElementById('precoFinal').focus();return;}
+  }
   const nome=sel.options[sel.selectedIndex].text;
-  const rend=parseFloat(document.getElementById('rendimento').value)||1;
-  const rendUn=document.getElementById('rendimentoUn').value;
-  const qtdEmbalada=parseFloat(document.getElementById('qtdEmbalada').value)||1;
-  const fatorEmb2=rend/qtdEmbalada;
-  const cI=ingsPrec.reduce((s,r)=>{const i=dados.ingredientes.find(i=>i.id==r.ingId);return s+(i?i.custo*(r.qtd||0):0);},0);
-  const cC=compsPrec.reduce((s,r)=>{const c=dados.componentes.find(c=>c.id==r.compId);return s+(c?c.custoUnit*(r.qtd||0)*rend:0);},0);
-  const cE=embsPrec.reduce((s,r)=>{const i=dados.embalagens.find(i=>i.id==r.ingId);return s+(i?i.custo*(r.qtd||0)*fatorEmb2:0);},0);
-  const mp=cI+cC+cE;const pP=getPerc('iPerda','gPerda');const cR=mp/(1-pP/100)||mp;
-  const pM=getPerc('iMaoObra','gMaoObra');const pO=getPerc('iOperacional','gOperacional');const cT=cR*(1+(pM+pO)/100);
-  const cUnit=cT/rend;const l=pr-cUnit;const mg=pr>0?((l/pr)*100).toFixed(1):0;
-  const precoSugerido=parseFloat(document.getElementById('precoSugeridoDisplay').textContent.replace('R$ ','').replace(',','.'))||pr;
-  dados.precificados=dados.precificados.filter(p=>p.prodId!==sel.value);
+  dados.precificados=dados.precificados.filter(p=>String(p.prodId)!==String(sel.value));
   dados.precificados.push({
-    prodId:sel.value,nome,preco:pr,precoSugerido,custoUnit:cUnit,custoTotal:cT,lucro:l,margem:mg,
-    rendimento:rend,rendimentoUn:rendUn,qtdEmbalada,excecao:temExcecao(),
+    prodId:sel.value,nome,preco,precoSugerido:calc.precoSugerido,custoUnit:calc.custoUnit,custoTotal:calc.custoTotal,lucro:real.lucro,margem:real.margem.toFixed(1),
+    rendimento:calc.rendimento,rendimentoUn:document.getElementById('rendimentoUn').value,qtdEmbalada:calc.qtdEmbalada,excecao:temExcecao(),
+    modeloRendimento:'receita-total-v2',
     ingsPrec:JSON.parse(JSON.stringify(ingsPrec)).map(r=>({...r,id:Number(r.id),ingId:Number(r.ingId)})),
     compsPrec:JSON.parse(JSON.stringify(compsPrec)).map(r=>({...r,id:Number(r.id),compId:Number(r.compId)})),
     embsPrec:JSON.parse(JSON.stringify(embsPrec)).map(r=>({...r,id:Number(r.id),ingId:Number(r.ingId)}))
   });
-  renderPrecificados();mostrarLembreteSalvar();agendarAutoSave();agendarSalvarGitHub();alert('✅ Precificação salva!');
+  renderPrecificados();mostrarLembreteSalvar();
+  alert('✅ Precificação de "'+nome+'" salva neste aparelho'+(GH_TOKEN?' e aguardando sincronização':'')+'.');
 }
 function renderPrecificados(){
   const div=document.getElementById('listaPrecificados');
@@ -2362,11 +2655,27 @@ function editarPrec(prodId){
     document.getElementById('excecaoPainel').classList.add('visivel');
     document.getElementById('excecaoToggle').classList.add('aberto','excecao-ativa');
   }
+  precModeloMigrado=false;
+  if(prec.modeloRendimento!=='receita-total-v2'){
+    const rendMig=prec.rendimento||1;
+    const qtdEmbMig=prec.qtdEmbalada||1;
+    compsPrec=compsPrec.map(r=>({...r,qtd:(Number(r.qtd)||0)*rendMig}));
+    embsPrec=embsPrec.map(r=>({...r,qtd:(Number(r.qtd)||0)*rendMig/qtdEmbMig}));
+    precModeloMigrado=true;
+  }
   // Renderizar listas e recalcular
   renderListasPrec();
+  precoFinalEditadoManual=true;
   calcular();
   // Sobrescrever preço sugerido com o preço real praticado
   document.getElementById('precoFinal').value=prec.preco?prec.preco.toFixed(2):'';
+  calcularLucroManual();
+  var avisoModelo=document.getElementById('modeloRendimentoAviso');
+  if(avisoModelo){
+    avisoModelo.textContent=precModeloMigrado?'ℹ️ Receita antiga convertida: quantidades de componentes e embalagens foram transformadas em totais da receita inteira. Confira antes de salvar.':'';
+    avisoModelo.className='aviso-preco'+(precModeloMigrado?' visivel ok':'');
+  }
+  if(precModeloMigrado)setStatus('ℹ️ Receita antiga convertida para quantidades totais da receita; confira antes de salvar.','#a67c20');
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -2427,47 +2736,116 @@ function preencherEndereco(){
 }
 function toggleFrete(){const tipo=document.getElementById('eTipoEntrega').value;document.getElementById('grupoFrete').style.display=tipo==='entrega'?'flex':'none';document.getElementById('grupoEndereco').style.display=tipo==='entrega'?'flex':'none';if(tipo==='retirada'){document.getElementById('eFrete').value='';calcularResumo();}}
 function addItemEnc(){itensEnc.push({id:Date.now(),prodId:'',qtd:1,preco:0});renderItensEnc();}
+function msProdutosParaEncomenda(){
+  return dados.produtos.map(function(p){
+    const prec=dados.precificados.find(x=>String(x.prodId)===String(p.id));
+    return {id:p.id,nome:p.nome,preco:prec?Number(prec.preco)||0:0,precificado:!!prec&&Number(prec.preco)>0};
+  }).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+}
 function renderItensEnc(){
   const el=document.getElementById('itensLista');
-  if(!itensEnc.length){el.innerHTML='<div class="itens-vazio">Clique no botão abaixo para adicionar produtos<\/div>';return;}
-  const prods=dados.precificados.length>0?dados.precificados.map(p=>({id:parseInt(p.prodId),nome:p.nome,preco:p.preco})):dados.produtos.map(p=>({id:p.id,nome:p.nome,preco:0}));
-  el.innerHTML=itensEnc.map(r=>{const p=prods.find(p=>p.id==r.prodId);const sub=p?(p.preco*r.qtd):0;const prodsOrdenados=[...prods].sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));return`<div class="item-row"><select onchange="setIF(${r.id},'prodId',this.value)"><option value="">Produto...<\/option>${prodsOrdenados.map(p=>`<option value="${p.id}" ${r.prodId==p.id?'selected':''}>${p.nome}${p.preco>0?' — '+fmt(p.preco):''}<\/option>`).join('')}<\/select><input type="number" min="1" step="1" value="${r.qtd}" title="Qtd" onchange="setIF(${r.id},'qtd',this.value)"><span class="item-subtotal">${sub>0?fmt(sub):'—'}<\/span><button class="btn-rem" onclick="remIE(${r.id})">✕<\/button><\/div>`;}).join('');
+  if(!itensEnc.length){el.innerHTML='<div class="itens-vazio">Clique no botão abaixo para adicionar produtos</div>';calcularResumo();return;}
+  const prods=msProdutosParaEncomenda();
+  el.innerHTML=itensEnc.map(function(r){
+    const p=prods.find(p=>p.id==r.prodId);
+    const preco=Number(r.preco)||0;
+    const sub=preco*(Number(r.qtd)||0);
+    const semPreco=r.prodId&&!(preco>0);
+    return `<div class="item-row" style="flex-wrap:wrap;">
+      <select onchange="setIF(${r.id},'prodId',this.value)" aria-label="Produto">
+        <option value="">Produto...</option>
+        ${prods.map(p=>`<option value="${p.id}" ${r.prodId==p.id?'selected':''}>${msEscapeHtml(p.nome)}${p.preco>0?' — '+fmt(p.preco):' — sem preço'}</option>`).join('')}
+      </select>
+      <input type="number" min="0.001" step="1" value="${r.qtd}" title="Quantidade" aria-label="Quantidade" onchange="setIF(${r.id},'qtd',this.value)">
+      <input class="item-preco-manual ${semPreco?'erro':''}" id="precoItemEnc_${r.id}" type="number" min="0" step="0.01" value="${preco>0?preco.toFixed(2):''}" placeholder="Preço manual" title="Preço unitário" aria-label="Preço unitário" onchange="setIF(${r.id},'preco',this.value)">
+      <span class="item-subtotal">${sub>0?fmt(sub):'—'}</span>
+      <button class="btn-rem" onclick="remIE(${r.id})">✕</button>
+      ${semPreco?'<span class="erro-inline" style="flex-basis:100%;">⚠️ Produto sem preço: precifique ou informe o preço manual.</span>':''}
+      ${p&&!p.precificado&&preco>0?'<span style="flex-basis:100%;font-size:12px;color:var(--texto-ter);">Preço manual confirmado para esta encomenda.</span>':''}
+    </div>`;
+  }).join('');
   calcularResumo();
 }
-function setIF(id,campo,val){const r=itensEnc.find(r=>r.id===id);if(!r)return;if(campo==='prodId'){r.prodId=parseInt(val)||'';const prods=dados.precificados.length>0?dados.precificados.map(p=>({id:parseInt(p.prodId),preco:p.preco})):[];const p=prods.find(p=>p.id==r.prodId);r.preco=p?p.preco:0;}else r[campo]=parseFloat(val)||1;renderItensEnc();}
+function setIF(id,campo,val){
+  const r=itensEnc.find(r=>r.id===id);if(!r)return;
+  if(campo==='prodId'){
+    r.prodId=parseInt(val)||'';
+    const p=msProdutosParaEncomenda().find(p=>p.id==r.prodId);
+    r.preco=p?p.preco:0;
+    r.precoManual=!(p&&p.precificado);
+  }else if(campo==='preco'){
+    r.preco=parseFloat(String(val).replace(',','.'))||0;
+    r.precoManual=true;
+  }else if(campo==='qtd'){
+    r.qtd=parseFloat(String(val).replace(',','.'))||0;
+  }else{
+    r[campo]=val;
+  }
+  renderItensEnc();
+}
 function remIE(id){itensEnc=itensEnc.filter(r=>r.id!==id);renderItensEnc();}
-function calcularResumo(){const prods=dados.precificados.length>0?dados.precificados.map(p=>({id:parseInt(p.prodId),preco:p.preco})):[];const sub=itensEnc.reduce((s,r)=>{const p=prods.find(p=>p.id==r.prodId);return s+(p?p.preco*(r.qtd||0):0);},0);const fr=parseFloat(document.getElementById('eFrete').value)||0;document.getElementById('rSub').textContent=fmt(sub);document.getElementById('rFret').textContent=fmt(fr);document.getElementById('rTot').textContent=fmt(sub+fr);}
+function calcularResumo(){
+  const sub=itensEnc.reduce((s,r)=>s+((Number(r.preco)||0)*(Number(r.qtd)||0)),0);
+  const fr=parseFloat(document.getElementById('eFrete')?.value)||0;
+  const elSub=document.getElementById('rSub'),elFr=document.getElementById('rFret'),elTot=document.getElementById('rTot');
+  if(elSub)elSub.textContent=fmt(sub);
+  if(elFr)elFr.textContent=fmt(fr);
+  if(elTot)elTot.textContent=fmt(sub+fr);
+  return {subtotal:sub,frete:fr,total:sub+fr};
+}
 
 function salvarEncomenda(){
-  const cId=parseInt(document.getElementById('eCliente').value);if(!cId){alert('Selecione um cliente!');return;}
-  if(!itensEnc.length||!itensEnc.some(r=>r.prodId)){alert('Adicione ao menos um produto!');return;}
-  const data=document.getElementById('eData').value;if(!data){alert('Informe a data de entrega!');return;}
-  const venc=document.getElementById('eVencimento').value;if(!venc){alert('Informe a data de vencimento!');return;}
-  const dataEnc=document.getElementById('eData').value;
-  if(venc<dataEnc){alert('A data de vencimento não pode ser anterior à data da encomenda!');return;}
-  if(venc<data){alert('⚠️ Vencimento não pode ser anterior à data de entrega!');return;}
+  const cId=parseInt(msValor('eCliente'));
+  const data=msValor('eData');
+  const venc=msValor('eVencimento');
+  const erros=[];
+  if(!cId)erros.push({id:'eCliente',msg:'Selecione um cliente.'});
+  if(!data)erros.push({id:'eData',msg:'Informe a data de entrega/retirada.'});
+  if(!venc)erros.push({id:'eVencimento',msg:'Informe a data de vencimento do pagamento.'});
+  if(data&&venc&&venc<data)erros.push({id:'eVencimento',msg:'O vencimento não pode ser anterior à data de entrega.'});
+  msValidarItensEncomenda(itensEnc).forEach(function(msg){
+    const itemSemPreco=itensEnc.find(r=>r.prodId&&!(Number(r.preco)>0));
+    erros.push({id:itemSemPreco?'precoItemEnc_'+itemSemPreco.id:'itensLista',msg:msg});
+  });
+  if(erros.length){validarDatas();msMostrarErros('formEncomenda',erros);return;}
+  msLimparErros('formEncomenda');
   const c=dados.clientes.find(c=>c.id===cId);
-  const tipo=document.getElementById('eTipoEntrega').value;const fr=tipo==='entrega'?(parseFloat(document.getElementById('eFrete').value)||0):0;
-  const prods=dados.precificados.length>0?dados.precificados.map(p=>({id:parseInt(p.prodId),nome:p.nome,preco:p.preco})):dados.produtos.map(p=>({id:p.id,nome:p.nome,preco:0}));
-  const sub=itensEnc.reduce((s,r)=>{const p=prods.find(p=>p.id==r.prodId);return s+(p?p.preco*(r.qtd||1):0);},0);
-  const itens=itensEnc.filter(r=>r.prodId).map(r=>{const p=prods.find(p=>p.id==r.prodId);return{nome:p?p.nome:'',qtd:r.qtd,preco:p?p.preco:0};});
-  dados.encomendas.push({id:Date.now(),clienteId:cId,clienteNome:c.nome,clienteTel:c.tel||'',clienteDoc:c.doc||'',data,vencimento:venc,tipo,endereco:document.getElementById('eEndereco').value,frete:fr,pagamento:document.getElementById('ePagamento').value,obs:document.getElementById('eObs').value,itens,subtotal:sub,total:sub+fr,status:'aberto',dataRegistro:new Date().toISOString().split('T')[0]});
-  fecharFormVenda();renderEncomendas();mostrarLembreteSalvar();agendarAutoSave();agendarSalvarGitHub();
+  if(!c){msMostrarErros('formEncomenda',[{id:'eCliente',msg:'Cliente selecionado não foi encontrado. Selecione novamente.'}]);return;}
+  const tipo=msValor('eTipoEntrega');
+  const fr=tipo==='entrega'?(parseFloat(msValor('eFrete'))||0):0;
+  const prods=msProdutosParaEncomenda();
+  const itens=itensEnc.map(function(r){
+    const p=prods.find(p=>p.id==r.prodId);
+    return {prodId:r.prodId,nome:p?p.nome:'',qtd:Number(r.qtd),preco:Number(r.preco),precoManual:!!r.precoManual};
+  });
+  const sub=itens.reduce((s,i)=>s+i.preco*i.qtd,0);
+  const nova={id:Date.now(),clienteId:cId,clienteNome:c.nome,clienteTel:c.tel||'',clienteDoc:c.doc||'',data,vencimento:venc,tipo,endereco:msValor('eEndereco'),frete:fr,pagamento:msValor('ePagamento'),obs:msValor('eObs'),itens,subtotal:sub,total:sub+fr,status:'aberto',dataRegistro:new Date().toISOString().split('T')[0]};
+  dados.encomendas.push(nova);
+  fecharFormVenda();renderEncomendas();mostrarLembreteSalvar();
   ['eData','eVencimento','eFrete','eEndereco','eObs'].forEach(id=>document.getElementById(id).value='');
   document.getElementById('eCliente').value='';itensEnc=[];
+  setStatus('✅ Encomenda de "'+c.nome+'" salva neste aparelho — total '+fmt(nova.total)+'.','#3d5c2a');
 }
 function salvarCliente(){
-  const nome=document.getElementById('cNome').value.trim();if(!nome){alert('Informe o nome!');return;}
-  if(checarDuplicado('clientes',nome,null)){if(!confirm(`⚠️ Já existe um cliente chamado "${nome}". Deseja cadastrar mesmo assim?`))return;}
-  const email=document.getElementById('cEmail').value.trim();
-  if(email&&!validarEmail(email)){alert('⚠️ E-mail inválido! Verifique o formato (ex: nome@email.com).');return;}
-  const doc=document.getElementById('cDoc').value.trim();
-  if(doc&&!validarCpfCnpj(doc)){alert('⚠️ CPF ou CNPJ inválido! Verifique os dígitos informados.');return;}
-  dados.clientes.push({id:Date.now(),nome,tel:document.getElementById('cTel').value,doc,email,bairro:document.getElementById('cBairro').value,endereco:document.getElementById('cEndereco').value,obs:document.getElementById('cObs').value,dataCadastro:new Date().toISOString().split('T')[0]});
-  ordenarAlfa('clientes');fecharFormVenda();renderClientes();mostrarLembreteSalvar();agendarAutoSave();agendarSalvarGitHub();
+  const nome=msValor('cNome').trim();
+  const tel=msValor('cTel').trim();
+  const email=msValor('cEmail').trim();
+  const doc=msValor('cDoc').trim();
+  const erros=[];
+  if(!nome)erros.push({id:'cNome',msg:'Informe o nome do cliente.'});
+  if(!msValidarTelefone(tel))erros.push({id:'cTel',msg:'Informe um WhatsApp/telefone completo com DDD (10 ou 11 dígitos).'});
+  if(email&&!validarEmail(email))erros.push({id:'cEmail',msg:'E-mail inválido. Verifique o formato (ex.: nome@email.com).'});
+  if(doc&&!validarCpfCnpj(doc))erros.push({id:'cDoc',msg:'CPF ou CNPJ inválido ou incompleto. Complete, corrija ou apague o campo.'});
+  if(erros.length){msMostrarErros('formCliente',erros);return;}
+  msLimparErros('formCliente');
+  if(!msTratarDuplicado('clientes',nome,null))return;
+  const novo={id:Date.now(),nome,tel,doc,email,bairro:msValor('cBairro'),endereco:msValor('cEndereco'),obs:msValor('cObs'),dataCadastro:new Date().toISOString().split('T')[0]};
+  dados.clientes.push(novo);
+  ordenarAlfa('clientes');fecharFormVenda();renderClientes();atualizarSelCliente();mostrarLembreteSalvar();
   ['cNome','cDoc','cEmail','cEndereco','cObs'].forEach(id=>document.getElementById(id).value='');
   document.getElementById('cTel').value='(35) ';
   document.getElementById('cBairro').value='Poços de Caldas';
+  setStatus('✅ Cliente "'+nome+'" salvo neste aparelho.','#3d5c2a');
 }
 function excluirEmLote(){
   const cli=document.getElementById('filtroTodasCliente')?.value;
@@ -3998,11 +4376,15 @@ function renderContasCompleto(){
   div.innerHTML=html;
   calcularResumos();
 }
-function setCrSaldoIni(clienteId,val){crSaldosIni[clienteId]=parseFloat(val)||0;renderContasCompleto();}
-function setCrParcial(clienteId,val){crParciais[clienteId]=parseFloat(val)||0;renderContasCompleto();}
-try{renderListaCad();}catch(e){}try{renderEncomendas();}catch(e){}try{renderClientes();}catch(e){}try{renderFaturas();}catch(e){}try{calcularResumos();}catch(e){}try{renderContasTab();}catch(e){}try{initCrPeriodo();}catch(e){}try{initFaturaContador();}catch(e){}
-// Tentar reconectar ao arquivo vinculado anteriormente
-setTimeout(tentarReconectar, 500);
+function setCrSaldoIni(clienteId,val){crSaldosIni[clienteId]=parseFloat(val)||0;renderContasCompleto();mostrarLembreteSalvar();}
+function setCrParcial(clienteId,val){crParciais[clienteId]=parseFloat(val)||0;renderContasCompleto();mostrarLembreteSalvar();}
+try{renderListaCad();}catch(e){}try{renderPrecificados();}catch(e){}try{renderEncomendas();}catch(e){}try{renderClientes();}catch(e){}try{renderFaturas();}catch(e){}try{calcularResumos();}catch(e){}try{renderContasTab();}catch(e){}try{initCrPeriodo();}catch(e){}try{initFaturaContador();}catch(e){}try{atualizarSelProduto();}catch(e){}try{atualizarSelCliente();}catch(e){}try{calcular();}catch(e){}
+if(!GH_TOKEN){
+  setStatus(msLocalCarregado?'💾 Dados salvos neste aparelho — GitHub não conectado':'💾 GitHub não conectado; dados serão salvos neste aparelho','#888');
+}else if(msSyncPendente){
+  setStatus('💾 Salvo neste aparelho — sincronização pendente','#a67c20');
+  msAtualizarBanner();
+}
 </script>
 </body>
 </html>
