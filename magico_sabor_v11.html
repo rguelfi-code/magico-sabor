@@ -2756,7 +2756,7 @@ function renderItensEnc(){
         <option value="">Produto...</option>
         ${prods.map(p=>`<option value="${p.id}" ${r.prodId==p.id?'selected':''}>${msEscapeHtml(p.nome)}${p.preco>0?' — '+fmt(p.preco):' — sem preço'}</option>`).join('')}
       </select>
-      <input type="number" min="0.001" step="1" value="${r.qtd}" title="Quantidade" aria-label="Quantidade" onchange="setIF(${r.id},'qtd',this.value)">
+      <input type="number" min="1" step="1" value="${Math.max(1,Math.round(Number(r.qtd)||1))}" title="Quantidade" aria-label="Quantidade" onchange="setIF(${r.id},'qtd',this.value)">
       <input class="item-preco-manual ${semPreco?'erro':''}" id="precoItemEnc_${r.id}" type="number" min="0" step="0.01" value="${preco>0?preco.toFixed(2):''}" placeholder="Preço manual" title="Preço unitário" aria-label="Preço unitário" onchange="setIF(${r.id},'preco',this.value)">
       <span class="item-subtotal">${sub>0?fmt(sub):'—'}</span>
       <button class="btn-rem" onclick="remIE(${r.id})">✕</button>
@@ -2777,7 +2777,7 @@ function setIF(id,campo,val){
     r.preco=parseFloat(String(val).replace(',','.'))||0;
     r.precoManual=true;
   }else if(campo==='qtd'){
-    r.qtd=parseFloat(String(val).replace(',','.'))||0;
+    r.qtd=Math.max(1,Math.round(parseFloat(String(val).replace(',','.'))||1));
   }else{
     r[campo]=val;
   }
